@@ -4,7 +4,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 /**
  * All loaders share one LoadingManager, so everything they load is counted
- * by the progress bar on the loading screen.
+ * by the loading screen, which stays up until they are done.
  *
  * Draco: the decoder ships with three.js and Vite bundles it automatically
  * (self-hosted, no CDN). It is only downloaded when a Draco-compressed .glb

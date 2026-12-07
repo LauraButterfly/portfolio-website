@@ -1,0 +1,154 @@
+/*
+ * Main menu, built from the Figma "Title Screen" (1980 x 1024).
+ * Everything is positioned in Figma pixels; src/ui/menuScene.js scales the
+ * stage to the window and anchors layers to its edges or centre.
+ */
+.screen-menu {
+  overflow: hidden;
+  background: linear-gradient(to bottom, #bbddfd, #cfe3f5);
+}
+
+.menu-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 1980px);
+  height: var(--h, 1024px);
+  transform: scale(var(--s, 1));
+  transform-origin: 0 0;
+}
+
+.menu-stage .m {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  user-select: none;
+}
+
+/* Centred layers: offset from the horizontal middle of the 1980px frame. */
+.menu-stage :is(.play, .quit, .title-board, .menu-title, .rope, .bunny) {
+  left: calc(50% + var(--cx));
+}
+
+/* ---------- Clouds: drift left, then come back in from the right ---------- */
+.menu-stage .cloud {
+  left: 0;
+  width: 759px;
+  height: 417px;
+  translate: var(--start) 0;
+  animation: cloud-drift var(--duration, 120s) linear var(--delay, 0s) infinite;
+}
+.cloud-a { top: 107px; --start: calc(var(--w, 1980px) - 558px); }
+.cloud-b { top: 296px; --start: -272px; }
+
+@keyframes cloud-drift {
+  from { translate: var(--w, 1980px) 0; }
+  to { translate: -759px 0; }
+}
+
+/* ---------- Star string: swung by src/ui/starString.js (--angle) ---------- */
+.menu-stage .star-string {
+  top: 28px;
+  right: 265px;
+  width: 114px;
+  height: 510px;
+  transform-origin: 57.5px 0;
+  rotate: var(--angle, 0deg);
+  cursor: grab;
+  touch-action: none; /* lets a finger drag the rope instead of scrolling */
+}
+.menu-stage .star-string.is-grabbed { cursor: grabbing; }
+.menu-stage .star-rope { top: 0; left: 48px; width: 19px; height: 471px; }
+/* The stars ride along with the rope but always stay upright. */
+.menu-stage .star {
+  left: 15.5px;
+  width: 83.3px;
+  height: 81.4px;
+  rotate: calc(-1 * var(--angle, 0deg));
+}
+.menu-stage .star-1 { top: 178px; }
+.menu-stage .star-2 { top: 302px; }
+.menu-stage .star-3 { top: 425px; }
+
+/* ---------- Frame, plants, roof ---------- */
+.menu-stage .leaf-a { top: 52px; right: 72.7px; width: 96.3px; height: 101.8px; }
+.menu-stage .leaf-b { top: 10px; right: 419.2px; width: 101.2px; height: 95.6px; }
+.menu-stage .beam-right { top: 0; right: 0; width: 435px; height: 336px; }
+.menu-stage .beam-left { top: 0; left: 0; width: 476px; height: 345px; }
+.menu-stage .pillar-left { top: 0; left: 0; width: 111px; height: 100%; }
+.menu-stage .pillar-right { top: 0; right: 0; width: 107px; height: 100%; }
+.menu-stage .plants-left { top: 0; left: 0; width: 206px; height: 816px; }
+.menu-stage .plants-right { top: 0; right: 77.8px; width: 382.5px; height: 180.5px; }
+.menu-stage .awning { top: 0; left: 50%; translate: -50% 0; width: max(100%, 1980px); height: 84px; }
+.menu-stage .table { bottom: 0; left: 0; width: 100%; height: 145px; }
+
+/* ---------- Title ---------- */
+.menu-stage .title-board { top: 124px; width: 800px; height: 339.5px; --cx: -400px; }
+.menu-stage .menu-title {
+  top: 237px;
+  translate: -50% 0;
+  --cx: -0.5px;
+  font-family: 'Fredoka One', var(--font);
+  font-size: 90px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  color: #7d5c45;
+  white-space: nowrap;
+}
+.menu-stage .rope { top: 0; width: 39px; height: 170px; }
+.rope-left { --cx: -316px; }
+.rope-right { --cx: 278px; }
+.menu-stage .bunny { top: 70px; width: 140px; height: 113px; --cx: -79px; }
+
+/* ---------- Buttons: grow a little on hover / keyboard focus ---------- */
+.menu-stage .menu-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 40px;
+  transition: scale 180ms var(--ease);
+}
+.menu-button img { display: block; width: 100%; height: 100%; }
+.menu-button:hover,
+.menu-button:focus-visible { scale: 1.08; }
+.menu-button:active { scale: 1.03; }
+.menu-stage .play { top: 486px; width: 575.5px; height: 185px; --cx: -288px; }
+.menu-stage .quit { top: 677px; width: 494px; height: 159px; --cx: -247px; }
+
+/* ---------- On the counter ---------- */
+.menu-stage .shadow-sign { bottom: 107px; left: 104px; width: 503px; height: 29px; }
+.menu-stage .shadow-cat { bottom: 105px; right: 322px; width: 270px; height: 29px; }
+.menu-stage .sign { bottom: 111px; left: 114.5px; width: 476.5px; height: 358.5px; }
+
+/* Sleeping cat "breathing", from the Figma motion: 142.4px to 152.4px tall. */
+.menu-stage .cat {
+  bottom: 113px;
+  right: 328px;
+  width: 252px;
+  height: 144.5px;
+  transform-origin: 50% 100%;
+  animation: breathe 2s linear infinite alternate;
+}
+
+@keyframes breathe {
+  to { scale: 1 1.0702; }
+}
+
+/* ---------- Narrow / portrait windows ---------- */
+/* Longer string on phones, so the stars hang below the title board. */
+.menu-stage.is-narrow .star-string { right: 90px; height: 860px; }
+.menu-stage.is-narrow .star-rope { height: 821px; }
+.menu-stage.is-narrow .star-1 { top: 528px; }
+.menu-stage.is-narrow .star-2 { top: 652px; }
+.menu-stage.is-narrow .star-3 { top: 775px; }
+.menu-stage.is-narrow :is(.sign, .shadow-sign) { left: 20px; scale: 0.75; transform-origin: 0 100%; }
+.menu-stage.is-narrow .cat { right: 60px; }
+.menu-stage.is-narrow .shadow-cat { right: 54px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-stage :is(.cloud, .cat) { animation: none; }
+  .menu-stage .menu-button { transition: none; }
+}

@@ -11,46 +11,55 @@
   <body>
     <a class="skip-link" href="/static.html">Skip to the simple version of this portfolio</a>
 
-    <nav class="site-nav" aria-label="Portfolio sections">
-      <ul>
-        <li><button type="button" class="btn btn-pill" data-open="projects">Projects</button></li>
-        <li><button type="button" class="btn btn-pill" data-open="about">About me</button></li>
-        <li><button type="button" class="btn btn-pill" data-open="contact">Contact</button></li>
-      </ul>
-    </nav>
-
     <main>
-      <!-- 1. Main menu -->
+      <!-- 1. Main menu: layers from the Figma "Title Screen", listed back to front.
+           Positions are in src/styles/menu.css. -->
       <section id="screen-menu" class="screen screen-menu is-visible" aria-labelledby="menu-title">
-        <div class="menu-panel">
-          <p class="menu-kicker">{{site.role}}</p>
-          <h1 id="menu-title" class="menu-title">{{site.title}}</h1>
-          <div class="menu-actions">
-            <button type="button" class="btn btn-primary btn-large" id="play-button">Play</button>
-            <a class="btn btn-large" href="/static.html" id="quit-button">Quit</a>
+        <div class="menu-stage" id="menu-stage">
+          <img class="m cloud cloud-a" src="/src/assets/menu/cloud.webp" alt="" draggable="false" />
+          <img class="m cloud cloud-b" src="/src/assets/menu/cloud.webp" alt="" draggable="false" />
+          <div class="m star-string" aria-hidden="true">
+            <img class="m star-rope" src="/src/assets/menu/rope-star.webp" alt="" draggable="false" />
+            <img class="m star star-1" src="/src/assets/menu/star.webp" alt="" draggable="false" />
+            <img class="m star star-2" src="/src/assets/menu/star.webp" alt="" draggable="false" />
+            <img class="m star star-3" src="/src/assets/menu/star.webp" alt="" draggable="false" />
           </div>
+          <img class="m leaf-a" src="/src/assets/menu/leaf-a.webp" alt="" draggable="false" />
+          <img class="m leaf-b" src="/src/assets/menu/leaf-b.webp" alt="" draggable="false" />
+          <img class="m beam-right" src="/src/assets/menu/beam-right.webp" alt="" draggable="false" />
+          <img class="m beam-left" src="/src/assets/menu/beam-left.webp" alt="" draggable="false" />
+          <img class="m pillar-left" src="/src/assets/menu/pillar-left.webp" alt="" draggable="false" />
+          <button type="button" class="m menu-button play" id="play-button">
+            <img src="/src/assets/menu/play.webp" alt="Play" draggable="false" />
+          </button>
+          <a class="m menu-button quit" href="/static.html" id="quit-button">
+            <img src="/src/assets/menu/quit.webp" alt="Quit" draggable="false" />
+          </a>
+          <img class="m plants-left" src="/src/assets/menu/plants-left.webp" alt="" draggable="false" />
+          <img class="m plants-right" src="/src/assets/menu/plants-right.webp" alt="" draggable="false" />
+          <img class="m pillar-right" src="/src/assets/menu/pillar-right.webp" alt="" draggable="false" />
+          <img class="m table" src="/src/assets/menu/table.webp" alt="" draggable="false" />
+          <img class="m title-board" src="/src/assets/menu/title-board.webp" alt="" draggable="false" />
+          <h1 id="menu-title" class="m menu-title">{{site.title}}</h1>
+          <img class="m rope rope-left" src="/src/assets/menu/rope.webp" alt="" draggable="false" />
+          <img class="m rope rope-right" src="/src/assets/menu/rope.webp" alt="" draggable="false" />
+          <img class="m awning" src="/src/assets/menu/awning.webp" alt="" draggable="false" />
+          <img class="m bunny" src="/src/assets/loading-bunny.svg" alt="" draggable="false" />
+          <img class="m shadow-sign" src="/src/assets/menu/shadow-sign.webp" alt="" draggable="false" />
+          <img class="m shadow-cat" src="/src/assets/menu/shadow-cat.webp" alt="" draggable="false" />
+          <img class="m sign" src="/src/assets/menu/sign.webp" alt="Computer Science &amp; UI/UX Design" draggable="false" />
+          <img class="m cat" src="/src/assets/menu/cat.webp" alt="" draggable="false" />
         </div>
-        <!-- Filled by src/character/character.js -->
-        <div class="menu-character" id="menu-character" aria-hidden="true"></div>
       </section>
 
       <!-- 2. Loading screen -->
       <section id="screen-loading" class="screen screen-loading" hidden aria-labelledby="loading-title">
         <div class="loading-card">
-          <div class="loading-blob" aria-hidden="true"></div>
-          <h2 id="loading-title" class="loading-title">Shaping the island…</h2>
-          <div
-            class="progress"
-            id="loading-progress"
-            role="progressbar"
-            aria-labelledby="loading-title"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0"
-          >
-            <div class="progress-fill"></div>
-          </div>
-          <p class="loading-percent" id="loading-percent" aria-hidden="true">0%</p>
+          <img class="loading-bunny" src="/src/assets/loading-bunny.svg" width="140" height="113" alt="" />
+          <h2 id="loading-title" class="loading-title">
+            <span class="visually-hidden">Loading…</span>
+            <span aria-hidden="true"><span style="--i: 0">L</span><span style="--i: 1">o</span><span style="--i: 2">a</span><span style="--i: 3">d</span><span style="--i: 4">i</span><span style="--i: 5">n</span><span style="--i: 6">g</span><span style="--i: 7">.</span><span style="--i: 8">.</span><span style="--i: 9">.</span></span>
+          </h2>
           <div class="loading-error" id="loading-error" hidden>
             <p id="loading-error-text">Something went wrong while loading the 3D world.</p>
             <div class="menu-actions">

@@ -1,14 +1,15 @@
+import '@fontsource/fredoka-one';
 import './styles/app.css';
+import './styles/menu.css';
 import { places, placesById } from './places.js';
 import { createOverlay } from './ui/overlay.js';
 import { showScreen } from './ui/screens.js';
 import { motion } from './ui/motion.js';
-import { createCharacter } from './character/character.js';
+import { initMenuScene } from './ui/menuScene.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Menu character (animates itself only while the menu is visible).
-createCharacter($('menu-character'));
+initMenuScene($('menu-stage'));
 
 /** The 3D world, created the first time the user presses Play. */
 let world = null;
@@ -17,11 +18,6 @@ let worldLoading = null;
 const overlay = createOverlay($('overlay'), {
   onOpen: () => world?.setPaused('overlay', true),
   onClose: () => world?.setPaused('overlay', false),
-});
-
-// ---------- Top-right nav: overlays work without the 3D world ----------
-document.querySelectorAll('[data-open]').forEach((button) => {
-  button.addEventListener('click', () => overlay.open({ type: button.dataset.open }));
 });
 
 // ---------- Places buttons (keyboard / screen reader access to the buildings) ----------
@@ -48,16 +44,8 @@ function openPlace(id) {
 }
 
 // ---------- Loading screen ----------
-const progressEl = $('loading-progress');
-const progressFill = progressEl.querySelector('.progress-fill');
-const percentEl = $('loading-percent');
-
-function setProgress(fraction) {
-  const percent = Math.round(Math.min(Math.max(fraction, 0), 1) * 100);
-  progressFill.style.transform = `scaleX(${percent / 100})`;
-  progressEl.setAttribute('aria-valuenow', String(percent));
-  percentEl.textContent = `${percent}%`;
-}
+// Fetch the loading screen font early so "Loading..." doesn't change typeface mid-fade.
+document.fonts.load("64px 'Fredoka One'");
 
 function showLoadingError(message) {
   $('loading-error-text').textContent = message;
@@ -77,7 +65,6 @@ async function play() {
   }
 
   $('loading-error').hidden = true;
-  setProgress(0);
   await showScreen('loading');
   const startedAt = performance.now();
 
@@ -91,7 +78,6 @@ async function play() {
       container: $('world-canvas'),
       labelEl: $('building-label'),
       places,
-      onProgress: setProgress,
       onSelect: (id) => {
         fadeHint();
         openPlace(id);
@@ -105,9 +91,8 @@ async function play() {
     return;
   }
 
-  setProgress(1);
-  // Keep the loading screen up for a moment so it doesn't just flash.
-  const minimum = motion.reduced ? 0 : 600;
+  // Keep the loading screen up for one full bunny hop so it doesn't just flash.
+  const minimum = motion.reduced ? 0 : 2000;
   const elapsed = performance.now() - startedAt;
   if (elapsed < minimum) await new Promise((r) => setTimeout(r, minimum - elapsed));
 

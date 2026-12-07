@@ -16,10 +16,10 @@ npm run preview   # serve the production build locally
 
 ## How it works
 
-1. **Main menu** (`index.html`): title, Play / Quit, a CSS/SVG placeholder character, and a
-   top-right nav (Projects / About me / Contact) that opens overlays without loading 3D.
-2. **Play** loads the Three.js code on demand, then shows a loading screen whose progress bar
-   follows a `THREE.LoadingManager` (every texture and model goes through it).
+1. **Main menu** (`index.html`, `src/styles/menu.css`, `src/assets/menu/`): the Figma title
+   screen with Play / Quit, drifting clouds, swaying stars and a sleeping cat.
+2. **Play** loads the Three.js code on demand, then shows a loading screen (hopping bunny and
+   "Loading...") until a `THREE.LoadingManager` has loaded every texture and model.
 3. **The world**: floating island, fixed angled camera with gentle orbit limits. Four clickable
    buildings (mouse + touch) highlight, lift and show a label on hover. The buttons along the
    bottom do the same for keyboard and screen-reader users.
@@ -45,7 +45,7 @@ src/
   content/render.js        HTML templates shared by overlays and static page
   content/staticPage.js    Builds the static page body
   places.js                The four buildings: id, label, which overlay they open
-  main.js                  App flow: menu → loading → world, nav, pausing
+  main.js                  App flow: menu → loading → world, pausing
   ui/overlay.js            Overlay dialog (grid, detail, about, contact)
   ui/screens.js            Fade between screens
   ui/motion.js             Reduced-motion preference

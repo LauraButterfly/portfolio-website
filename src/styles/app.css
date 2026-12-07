@@ -14,22 +14,6 @@ body {
   background-attachment: fixed;
 }
 
-/* ---------- Top-right nav ---------- */
-.site-nav {
-  position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  z-index: 20;
-}
-
-.site-nav ul {
-  display: flex;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
 /* ---------- Screens ---------- */
 .screen {
   position: fixed;
@@ -42,72 +26,10 @@ body {
   opacity: 1;
 }
 
-/* ---------- 1. Menu ---------- */
-.screen-menu {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 5vw, 64px);
-  padding: 88px 16px 32px;
-}
-
-/* Text column (left) + character (right), centred as one group. */
-.menu-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.menu-kicker {
-  margin: 0 0 0.4em;
-  font-weight: 800;
-  color: var(--ink-soft);
-}
-
-.menu-title {
-  margin: 0 0 0.45em;
-  font-size: clamp(3rem, 10vw, 6rem);
-  letter-spacing: -0.02em;
-  text-shadow: 0 4px 0 rgb(255 255 255 / 0.6);
-}
-
-/* Side-by-side layout: keep the name on one line, scaling with the window. */
-@media (min-width: 721px) {
-  .menu-title {
-    font-size: clamp(3rem, 6.5vw, 6rem);
-    white-space: nowrap;
-  }
-}
-
 .menu-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* Play and Quit stacked, same width */
-.screen-menu .menu-actions {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: 14px;
-  width: min(17rem, 100%);
-}
-
-.screen-menu .menu-actions .btn {
-  width: 100%;
-}
-
-.menu-character {
-  flex: none;
-  width: clamp(220px, 30vw, 400px);
-  aspect-ratio: 240 / 244; /* matches head.svg's viewBox, so nothing shifts while it loads */
-}
-
-.menu-character svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
 }
 
 /* ---------- 2. Loading ---------- */
@@ -115,6 +37,7 @@ body {
   display: grid;
   place-items: center;
   padding: 16px;
+  background: linear-gradient(to bottom, #bbddfd, #cfe3f5);
 }
 
 .loading-card {
@@ -122,47 +45,66 @@ body {
   text-align: center;
 }
 
-.loading-blob {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe1d4, var(--peach) 60%, var(--peach-deep));
-  box-shadow: var(--shadow-clay);
-  animation: squish 1.1s ease-in-out infinite;
+/* Bunny hop + spin, taken from the Figma motion (2s loop). */
+.loading-bunny {
+  width: clamp(104px, 32vw, 140px);
+  margin: 0 auto 26px;
+  animation:
+    bunny-hop 2s linear infinite,
+    bunny-spin 2s linear infinite;
 }
 
-@keyframes squish {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: translateY(-10px) scale(0.92, 1.08); }
+@keyframes bunny-hop {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
+  5.75% { translate: 0 4px; animation-timing-function: cubic-bezier(0.7, 0, 0.85, 0.15); }
+  12.5% { translate: 0 0; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+  25% { translate: 0 -60px; animation-timing-function: cubic-bezier(0.7, 0, 0.85, 0.15); }
+  37.5% { translate: 0 0; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+  44.25% {
+    translate: 0 4px;
+    animation-timing-function: linear(0, 0.0644, 0.2274, 0.4443, 0.6747, 0.8871, 1.0598, 1.1817, 1.2506, 1.2713, 1.2535, 1.2091, 1.1502, 1.0876, 1.0301, 0.9834, 0.9504, 0.9319, 0.9264, 0.9313, 0.9434, 0.9594, 0.9764, 0.992, 1.0046, 1.0135, 1.0185, 1.02, 1.0186, 1.0153, 1.011, 1.0064, 1.0021, 0.9987, 0.9963, 0.995, 0.9946, 0.995, 0.9959, 0.997, 0.9983, 0.9994, 1.0004, 1.001, 1.0014, 1.0015, 1.0014, 1.0011, 1.0008, 1.0005, 1.0002);
+  }
+  80.75%, 100% { translate: 0 0; }
+}
+
+@keyframes bunny-spin {
+  0% { rotate: 0deg; }
+  12.5% { rotate: 0deg; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  37.5%, 100% { rotate: -360deg; }
 }
 
 .loading-title {
-  font-size: 1.4rem;
+  margin: 0;
+  font-family: 'Fredoka One', var(--font);
+  font-size: clamp(44px, 12vw, 64px);
+  font-weight: 400;
+  line-height: normal;
+  color: #7d5c45;
+  white-space: nowrap;
 }
 
-.progress {
-  height: 18px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--cream);
-  box-shadow: inset 0 2px 4px rgb(74 63 85 / 0.15);
-  overflow: hidden;
+/* Letters ripple one after another, starting as the bunny lands. */
+.loading-title [aria-hidden] span {
+  display: inline-block;
+  animation: letter-hop 2s ease-in-out infinite;
+  animation-delay: calc(0.75s + var(--i) * 70ms);
 }
 
-.progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--pink), var(--peach-deep));
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 240ms var(--ease);
+@keyframes letter-hop {
+  0%, 24%, 100% { translate: 0 0; }
+  12% { translate: 0 -12px; }
 }
 
-.loading-percent {
-  margin: 10px 0 0;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+@media (prefers-reduced-motion: reduce) {
+  .loading-bunny,
+  .loading-title [aria-hidden] span {
+    animation: none;
+  }
+}
+
+/* If loading fails, show only the message and buttons. */
+.loading-card:has(.loading-error:not([hidden])) > :not(.loading-error) {
+  display: none;
 }
 
 .loading-error {
@@ -408,37 +350,8 @@ body {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
-  .screen-menu {
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 80px;
-    text-align: center;
-  }
-
-  .menu-character {
-    order: -1; /* character above the text */
-    width: clamp(160px, 46vw, 240px);
-  }
-
-  .menu-panel {
-    align-items: center;
-  }
-
   .menu-actions {
     justify-content: center;
-  }
-
-  .site-nav {
-    left: max(16px, env(safe-area-inset-left));
-  }
-
-  .site-nav ul {
-    justify-content: flex-end;
-  }
-
-  /* Nav and the world's Menu button share the top row on phones. */
-  .screen-world .world-hud {
-    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
   }
 
   .overlay {
@@ -449,25 +362,12 @@ body {
 }
 
 @media (max-width: 420px) {
-  .site-nav .btn-pill {
-    padding: 0.4em 0.75em;
-    font-size: 0.875rem;
-  }
-
   .places .btn-pill {
     padding: 0.4em 0.8em;
   }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
-  .screen-menu {
-    padding-top: 72px;
-  }
-
-  .menu-character {
-    width: 150px;
-  }
-
   .world-hint {
     display: none;
   }
