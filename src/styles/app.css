@@ -1,0 +1,374 @@
+@import './base.css';
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  /* The 3D canvas is transparent, so this sky shows through behind the island. */
+  background:
+    radial-gradient(120% 80% at 50% 110%, #ffe1cf 0%, transparent 60%),
+    linear-gradient(180deg, #bfe0f7 0%, #dcecf7 45%, #fde9dc 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--fade) var(--ease);
+}
+
+.screen.is-visible {
+  opacity: 1;
+}
+
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- 2. Loading ---------- */
+.screen-loading {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: linear-gradient(to bottom, #bbddfd, #cfe3f5);
+}
+
+.loading-card {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+/* Bunny hop + spin, taken from the Figma motion (2s loop). */
+.loading-bunny {
+  width: clamp(104px, 32vw, 140px);
+  margin: 0 auto 26px;
+  animation:
+    bunny-hop 2s linear infinite,
+    bunny-spin 2s linear infinite;
+}
+
+@keyframes bunny-hop {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1); }
+  5.75% { translate: 0 4px; animation-timing-function: cubic-bezier(0.7, 0, 0.85, 0.15); }
+  12.5% { translate: 0 0; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+  25% { translate: 0 -60px; animation-timing-function: cubic-bezier(0.7, 0, 0.85, 0.15); }
+  37.5% { translate: 0 0; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+  44.25% {
+    translate: 0 4px;
+    animation-timing-function: linear(0, 0.0644, 0.2274, 0.4443, 0.6747, 0.8871, 1.0598, 1.1817, 1.2506, 1.2713, 1.2535, 1.2091, 1.1502, 1.0876, 1.0301, 0.9834, 0.9504, 0.9319, 0.9264, 0.9313, 0.9434, 0.9594, 0.9764, 0.992, 1.0046, 1.0135, 1.0185, 1.02, 1.0186, 1.0153, 1.011, 1.0064, 1.0021, 0.9987, 0.9963, 0.995, 0.9946, 0.995, 0.9959, 0.997, 0.9983, 0.9994, 1.0004, 1.001, 1.0014, 1.0015, 1.0014, 1.0011, 1.0008, 1.0005, 1.0002);
+  }
+  80.75%, 100% { translate: 0 0; }
+}
+
+@keyframes bunny-spin {
+  0% { rotate: 0deg; }
+  12.5% { rotate: 0deg; animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
+  37.5%, 100% { rotate: -360deg; }
+}
+
+.loading-title {
+  margin: 0;
+  font-family: 'Fredoka One', var(--font);
+  font-size: clamp(44px, 12vw, 64px);
+  font-weight: 400;
+  line-height: normal;
+  color: #7d5c45;
+  white-space: nowrap;
+}
+
+/* Letters ripple one after another, starting as the bunny lands. */
+.loading-title [aria-hidden] span {
+  display: inline-block;
+  animation: letter-hop 2s ease-in-out infinite;
+  animation-delay: calc(0.75s + var(--i) * 70ms);
+}
+
+@keyframes letter-hop {
+  0%, 24%, 100% { translate: 0 0; }
+  12% { translate: 0 -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-bunny,
+  .loading-title [aria-hidden] span {
+    animation: none;
+  }
+}
+
+/* If loading fails, show only the message and buttons. */
+.loading-card:has(.loading-error:not([hidden])) > :not(.loading-error) {
+  display: none;
+}
+
+.loading-error {
+  margin-top: 16px;
+}
+
+.loading-error .menu-actions {
+  justify-content: center;
+}
+
+/* ---------- 3. World ---------- */
+.world-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.world-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.world-canvas.is-hovering {
+  cursor: pointer;
+}
+
+.world-hud {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+}
+
+.building-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px 8px;
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: var(--shadow-clay);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+  will-change: transform;
+}
+
+.building-label.is-visible {
+  opacity: 1;
+}
+
+.building-label-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.building-label-hint {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.world-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.world-bottom > * {
+  pointer-events: auto;
+}
+
+.world-hint {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgb(255 248 239 / 0.75);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: opacity 600ms var(--ease);
+}
+
+.world-hint.is-faded {
+  opacity: 0;
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.place-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot, var(--peach));
+  box-shadow: inset 0 -2px 0 rgb(74 63 85 / 0.15);
+}
+
+/* ---------- Overlay ---------- */
+.overlay {
+  width: min(920px, calc(100% - 32px));
+  max-height: min(88dvh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.overlay[open] {
+  animation: overlay-in 260ms var(--ease);
+}
+
+.overlay::backdrop {
+  background: rgb(74 63 85 / 0.35);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+.overlay-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 8px;
+  background: linear-gradient(var(--cream) 70%, transparent);
+}
+
+#overlay-close {
+  margin-left: auto;
+}
+
+.overlay-body {
+  padding: 0 clamp(16px, 4vw, 40px) clamp(24px, 4vw, 40px);
+}
+
+.overlay-body > h2:first-child {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.overlay-intro {
+  margin-top: -0.2em;
+  color: var(--ink-soft);
+}
+
+.overlay-section + .overlay-section {
+  margin-top: 32px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 10px 10px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-clay);
+  transition: transform 160ms var(--ease);
+}
+
+.project-card:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+}
+
+.project-card img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--cream-deep);
+}
+
+.project-card-title {
+  margin: 12px 6px 2px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.project-card-summary {
+  margin: 0 6px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.project-detail {
+  display: grid;
+  gap: 20px;
+}
+
+.project-detail .project-title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 0.4em;
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 16px 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--cream);
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .menu-actions {
+    justify-content: center;
+  }
+
+  .overlay {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .places .btn-pill {
+    padding: 0.4em 0.8em;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .world-hint {
+    display: none;
+  }
+}

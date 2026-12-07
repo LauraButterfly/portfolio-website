@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{site.title}} · Portfolio</title>
+    <meta name="description" content="{{site.role}}. {{site.tagline}}" />
+    <meta name="theme-color" content="#cfe6f7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="/static.html">Skip to the simple version of this portfolio</a>
+
+    <main>
+      <!-- 1. Main menu: layers from the Figma "Title Screen", listed back to front.
+           Positions are in src/styles/menu.css. -->
+      <section id="screen-menu" class="screen screen-menu is-visible" aria-labelledby="menu-title">
+        <div class="menu-stage" id="menu-stage">
+          <img class="m cloud cloud-a" src="/src/assets/menu/cloud.webp" alt="" draggable="false" />
+          <img class="m cloud cloud-b" src="/src/assets/menu/cloud.webp" alt="" draggable="false" />
+          <div class="m star-string" aria-hidden="true">
+            <img class="m star-rope" src="/src/assets/menu/rope-star.webp" alt="" draggable="false" />
+            <img class="m star star-1" src="/src/assets/menu/star.webp" alt="" draggable="false" />
+            <img class="m star star-2" src="/src/assets/menu/star.webp" alt="" draggable="false" />
+            <img class="m star star-3" src="/src/assets/menu/star.webp" alt="" draggable="false" />
+          </div>
+          <img class="m leaf-a" src="/src/assets/menu/leaf-a.webp" alt="" draggable="false" />
+          <img class="m leaf-b" src="/src/assets/menu/leaf-b.webp" alt="" draggable="false" />
+          <img class="m beam-right" src="/src/assets/menu/beam-right.webp" alt="" draggable="false" />
+          <img class="m beam-left" src="/src/assets/menu/beam-left.webp" alt="" draggable="false" />
+          <img class="m pillar-left" src="/src/assets/menu/pillar-left.webp" alt="" draggable="false" />
+          <button type="button" class="m menu-button play" id="play-button">
+            <img src="/src/assets/menu/play.webp" alt="Play" draggable="false" />
+          </button>
+          <a class="m menu-button quit" href="/static.html" id="quit-button">
+            <img src="/src/assets/menu/quit.webp" alt="Quit" draggable="false" />
+          </a>
+          <img class="m plants-left" src="/src/assets/menu/plants-left.webp" alt="" draggable="false" />
+          <img class="m plants-right" src="/src/assets/menu/plants-right.webp" alt="" draggable="false" />
+          <img class="m pillar-right" src="/src/assets/menu/pillar-right.webp" alt="" draggable="false" />
+          <img class="m table" src="/src/assets/menu/table.webp" alt="" draggable="false" />
+          <img class="m title-board" src="/src/assets/menu/title-board.webp" alt="" draggable="false" />
+          <h1 id="menu-title" class="m menu-title">{{site.title}}</h1>
+          <img class="m rope rope-left" src="/src/assets/menu/rope.webp" alt="" draggable="false" />
+          <img class="m rope rope-right" src="/src/assets/menu/rope.webp" alt="" draggable="false" />
+          <img class="m awning" src="/src/assets/menu/awning.webp" alt="" draggable="false" />
+          <img class="m bunny" src="/src/assets/loading-bunny.svg" alt="" draggable="false" />
+          <img class="m shadow-sign" src="/src/assets/menu/shadow-sign.webp" alt="" draggable="false" />
+          <img class="m shadow-cat" src="/src/assets/menu/shadow-cat.webp" alt="" draggable="false" />
+          <img class="m sign" src="/src/assets/menu/sign.webp" alt="Computer Science &amp; UI/UX Design" draggable="false" />
+          <img class="m cat" src="/src/assets/menu/cat.webp" alt="" draggable="false" />
+        </div>
+      </section>
+
+      <!-- 2. Loading screen -->
+      <section id="screen-loading" class="screen screen-loading" hidden aria-labelledby="loading-title">
+        <div class="loading-card">
+          <img class="loading-bunny" src="/src/assets/loading-bunny.svg" width="140" height="113" alt="" />
+          <h2 id="loading-title" class="loading-title">
+            <span class="visually-hidden">Loading…</span>
+            <span aria-hidden="true"><span style="--i: 0">L</span><span style="--i: 1">o</span><span style="--i: 2">a</span><span style="--i: 3">d</span><span style="--i: 4">i</span><span style="--i: 5">n</span><span style="--i: 6">g</span><span style="--i: 7">.</span><span style="--i: 8">.</span><span style="--i: 9">.</span></span>
+          </h2>
+          <div class="loading-error" id="loading-error" hidden>
+            <p id="loading-error-text">Something went wrong while loading the 3D world.</p>
+            <div class="menu-actions">
+              <button type="button" class="btn btn-primary" id="loading-retry">Try again</button>
+              <a class="btn" href="/static.html">Open the simple version</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The 3D world -->
+      <section id="screen-world" class="screen screen-world" hidden aria-labelledby="world-title">
+        <h2 id="world-title" class="visually-hidden" tabindex="-1">Portfolio island</h2>
+        <div class="world-canvas" id="world-canvas"></div>
+        <div class="building-label" id="building-label" aria-hidden="true">
+          <span class="building-label-name"></span>
+          <span class="building-label-hint"></span>
+        </div>
+        <div class="world-hud">
+          <button type="button" class="btn btn-pill" id="menu-button">← Menu</button>
+        </div>
+        <div class="world-bottom">
+          <p class="world-hint" id="world-hint">Drag to look around · tap a building to visit</p>
+          <nav aria-label="Places on the island">
+            <ul class="places" id="places"></ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlays (projects, project detail, about, contact) -->
+    <dialog class="overlay" id="overlay" aria-labelledby="overlay-title">
+      <div class="overlay-bar">
+        <button type="button" class="btn btn-pill" id="overlay-back" hidden>← Back</button>
+        <button type="button" class="btn btn-round" id="overlay-close" aria-label="Close">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="overlay-body" id="overlay-body"></div>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">This page needs JavaScript for the 3D world. <a href="/static.html">View the simple version</a>.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
