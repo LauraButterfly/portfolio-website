@@ -15,12 +15,16 @@ const contentFile = resolve(import.meta.dirname, 'src/data/content.js');
 function staticContentPlugin() {
   return {
     name: 'static-content',
-    async transformIndexHtml(html) {
-      // Cache-busting query so edits to content.js show up without restarting the dev server.
-      const content = await import(`${pathToFileURL(contentFile).href}?t=${Date.now()}`);
-      return html
-        .replace(/\{\{site\.(\w+)\}\}/g, (_, key) => escapeHtml(content.site[key] ?? ''))
-        .replace('<!--static-content-->', () => renderStaticPage(content));
+    transformIndexHtml: {
+      // 'pre' so Vite still bundles the images (/src/assets/...) in the HTML we insert.
+      order: 'pre',
+      async handler(html) {
+        // Cache-busting query so edits to content.js show up without restarting the dev server.
+        const content = await import(`${pathToFileURL(contentFile).href}?t=${Date.now()}`);
+        return html
+          .replace(/\{\{site\.(\w+)\}\}/g, (_, key) => escapeHtml(content.site[key] ?? ''))
+          .replace('<!--static-content-->', () => renderStaticPage(content));
+      },
     },
     handleHotUpdate({ file, server }) {
       if (resolve(file) === contentFile) server.ws.send({ type: 'full-reload' });
@@ -31,7 +35,7 @@ function staticContentPlugin() {
 export default defineConfig({
   plugins: [staticContentPlugin()],
   build: {
-    // The world chunk is mostly three.js (~170 kB gzipped); it only loads after "Play".
+    // Room for a big game chunk later (the old 3D world was ~170 kB gzipped).
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
       input: {

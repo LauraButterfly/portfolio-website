@@ -52,57 +52,31 @@
         </div>
       </section>
 
-      <!-- 2. Loading screen -->
-      <section id="screen-loading" class="screen screen-loading" hidden aria-labelledby="loading-title">
-        <div class="loading-card">
-          <img class="loading-bunny" src="/src/assets/loading-bunny.svg" width="140" height="113" alt="" />
-          <h2 id="loading-title" class="loading-title">
-            <span class="visually-hidden">Loading…</span>
-            <span aria-hidden="true"><span style="--i: 0">L</span><span style="--i: 1">o</span><span style="--i: 2">a</span><span style="--i: 3">d</span><span style="--i: 4">i</span><span style="--i: 5">n</span><span style="--i: 6">g</span><span style="--i: 7">.</span><span style="--i: 8">.</span><span style="--i: 9">.</span></span>
-          </h2>
-          <div class="loading-error" id="loading-error" hidden>
-            <p id="loading-error-text">Something went wrong while loading the 3D world.</p>
-            <div class="menu-actions">
-              <button type="button" class="btn btn-primary" id="loading-retry">Try again</button>
-              <a class="btn" href="/static.html">Open the simple version</a>
-            </div>
+      <!-- 2. Play: a small bunny runner while the real game is a work in progress.
+           Built from the Figma frame "Desktop - 4"; logic in src/ui/bunnyRunner.js.
+           (The old 3D world code is still in src/world/ but nothing loads it.) -->
+      <section id="screen-wip" class="screen screen-game" hidden aria-labelledby="wip-title">
+        <canvas class="game-canvas" id="game-canvas" aria-hidden="true"></canvas>
+        <div class="game-stage" id="game-stage">
+          <div class="g game-sign">
+            <span class="game-rope game-rope-left" aria-hidden="true"></span>
+            <span class="game-rope game-rope-right" aria-hidden="true"></span>
+            <img class="game-sign-board" src="/src/assets/game/score-sign.svg" alt="" draggable="false" />
+            <p class="game-score">Score<br /><span id="game-score">000000</span></p>
           </div>
-        </div>
-      </section>
-
-      <!-- 3. The 3D world -->
-      <section id="screen-world" class="screen screen-world" hidden aria-labelledby="world-title">
-        <h2 id="world-title" class="visually-hidden" tabindex="-1">Portfolio island</h2>
-        <div class="world-canvas" id="world-canvas"></div>
-        <div class="building-label" id="building-label" aria-hidden="true">
-          <span class="building-label-name"></span>
-          <span class="building-label-hint"></span>
-        </div>
-        <div class="world-hud">
-          <button type="button" class="btn btn-pill" id="menu-button">← Menu</button>
-        </div>
-        <div class="world-bottom">
-          <p class="world-hint" id="world-hint">Drag to look around · tap a building to visit</p>
-          <nav aria-label="Places on the island">
-            <ul class="places" id="places"></ul>
-          </nav>
+          <h2 id="wip-title" class="g game-title" tabindex="-1">This page is under construction</h2>
+          <p class="g game-status" id="game-status" aria-live="polite">Press Space to jump over the bushes</p>
+          <button type="button" class="g game-back" id="wip-back">
+            <img src="/src/assets/game/button.svg" alt="" draggable="false" />
+            <span>Back</span>
+          </button>
         </div>
       </section>
     </main>
 
-    <!-- Overlays (projects, project detail, about, contact) -->
-    <dialog class="overlay" id="overlay" aria-labelledby="overlay-title">
-      <div class="overlay-bar">
-        <button type="button" class="btn btn-pill" id="overlay-back" hidden>← Back</button>
-        <button type="button" class="btn btn-round" id="overlay-close" aria-label="Close">
-          <span aria-hidden="true">✕</span>
-        </button>
-      </div>
-      <div class="overlay-body" id="overlay-body"></div>
-    </dialog>
 
     <noscript>
-      <p class="noscript">This page needs JavaScript for the 3D world. <a href="/static.html">View the simple version</a>.</p>
+      <p class="noscript">This menu needs JavaScript. <a href="/static.html">View the portfolio</a>.</p>
     </noscript>
 
     <script type="module" src="/src/main.js"></script>

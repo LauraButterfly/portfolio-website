@@ -1,78 +1,269 @@
+/*
+ * The "Quit" page: a sticky-note portfolio, built from the Figma frames
+ * "Frame 1" (Portfolio) and "Frame 2" (UI/UX), 1980px wide.
+ *
+ * Sizes are Figma pixels written as `em`: the header and the cards set their
+ * font-size to one Figma pixel, so 1980em is always the full design width.
+ */
 @import './base.css';
+@import '@fontsource/fredoka-one';
 
-.static-page {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 24px 16px 64px;
-  background: linear-gradient(180deg, var(--sky) 0, var(--cream) 420px) no-repeat, var(--cream);
+.notes-page {
+  --brown: #7d5c45;
+  --brown-soft: #9e826d;
+  --paper: #fdf8f3;
+  --fredoka: 'Fredoka One', var(--font);
+  --px: calc(min(100vw, 1980px) / 1980); /* one Figma pixel */
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--brown);
+  background-color: #fdefe2;
+  /* Faint grid with a dot on every crossing, 82px apart like the Figma background. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='82' height='82'%3E%3Cpath d='M41 0v82M0 41h82' stroke='%23f2ddd0' stroke-width='1.5'/%3E%3Ccircle cx='41' cy='41' r='4' fill='%23f7d9cc'/%3E%3C/svg%3E");
+  background-size: calc(82 * var(--px)) calc(82 * var(--px));
+  background-position: calc(-1 * var(--px)) calc(-1 * var(--px));
 }
 
-.static-back {
-  margin: 0 0 24px;
+/* ---------- Header: back sticker, title paper, sticky note ---------- */
+.notes-header {
+  /* Offsets of the two groups, in Figma px (moved around on phones). */
+  --note-x: 0;
+  --note-y: 0;
+  --paper-x: 0;
+  --paper-y: 0;
+
+  /* Everything up here drawn 8% smaller than the Figma frame, shrunk towards the top centre. */
+  scale: 0.92;
+  transform-origin: 50% 0;
+  position: relative;
+  max-width: 1980em;
+  height: 540em;
+  margin: 0 auto -43em; /* give back the space the 8% shrink frees up */
+  font-size: var(--px);
 }
 
-.static-header {
-  padding: 8px 0 24px;
+.notes-header > *,
+.notes-back > *,
+.note-link > * {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  user-select: none;
 }
 
-.static-header h1 {
-  font-size: clamp(2rem, 6vw, 3.2rem);
+/* Everything is placed by its centre, like Figma's rotated boxes. */
+.notes-back-sticker,
+.notes-back-word,
+.notes-sticky,
+.notes-tape,
+.notes-star,
+.note-circle,
+.note-word {
+  translate: -50% -50%;
 }
 
-.static-kicker {
-  margin: 0 0 0.3em;
-  font-weight: 800;
-  color: var(--ink-soft);
+/* A zero-size box at the header's corner, so its children use header coordinates. */
+.notes-back {
+  inset: 0 auto auto 0;
+  text-decoration: none;
+  color: var(--brown);
+}
+.notes-back-sticker { left: 244em; top: 300em; width: 286em; rotate: 6.01deg; }
+.notes-back-word {
+  left: calc(251 * var(--px));
+  top: calc(300 * var(--px));
+  rotate: 6.01deg;
+  font: 400 calc(40 * var(--px))/1 var(--fredoka);
+  pointer-events: none;
+}
+.notes-back-sticker,
+.notes-back-word {
+  transition: scale 180ms var(--ease);
+}
+.notes-back:hover > *,
+.notes-back:focus-visible > * { scale: 1.06; }
+.notes-back:focus-visible { outline: none; }
+.notes-back:focus-visible .notes-back-sticker {
+  outline: 3px solid var(--brown);
+  outline-offset: 4px;
+  border-radius: 30px;
 }
 
-.static-header nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+/* Title paper */
+.notes-flower { left: calc((413 + var(--paper-x)) * var(--px)); top: calc((14 + var(--paper-y)) * var(--px)); width: 198.4em; }
+.notes-paper { left: calc((500 + var(--paper-x)) * var(--px)); top: calc((34 + var(--paper-y)) * var(--px)); width: 719.5em; }
+.notes-title {
+  left: calc((558 + var(--paper-x)) * var(--px));
+  top: calc((140 + var(--paper-y)) * var(--px));
+  font: 400 calc(128 * var(--px))/1.2 var(--fredoka);
+  white-space: nowrap;
+}
+.notes-name {
+  left: calc((558 + var(--paper-x)) * var(--px));
+  top: calc((295 + var(--paper-y)) * var(--px));
+  font: 400 calc(48 * var(--px))/1.2 var(--fredoka);
+  white-space: nowrap;
+}
+
+/* Sticky note */
+.notes-sticky { left: calc((1599.5 + var(--note-x)) * var(--px)); top: calc((247 + var(--note-y)) * var(--px)); width: 519.6em; rotate: -9.63deg; }
+.notes-tape { left: calc((1603.4 + var(--note-x)) * var(--px)); top: calc((43 + var(--note-y)) * var(--px)); width: 584.7em; rotate: 11.81deg; }
+.notes-star { left: calc((1845 + var(--note-x)) * var(--px)); top: calc((392 + var(--note-y)) * var(--px)); width: 273.4em; rotate: -17.67deg; }
+
+.notes-nav {
+  inset: 0;
+  pointer-events: none;
+}
+.notes-nav ul {
+  margin: 0;
   padding: 0;
-  margin: 1.2em 0 0;
   list-style: none;
-  font-weight: 800;
+}
+.note-link {
+  color: var(--brown);
+  text-decoration: none;
+  pointer-events: auto;
+}
+.note-link > * {
+  transition: scale 180ms var(--ease);
+}
+.note-circle {
+  left: calc((var(--cx) + var(--note-x)) * var(--px));
+  top: calc((var(--cy) + var(--note-y)) * var(--px));
+  width: 60em;
+}
+.note-word {
+  left: calc((var(--wx) + var(--note-x)) * var(--px));
+  top: calc((var(--wy) + var(--note-y)) * var(--px));
+  rotate: -12.22deg;
+  font: 400 calc(40 * var(--px))/1.2 var(--fredoka);
+  white-space: nowrap;
+}
+.note-link-1 { --cx: 1389; --cy: 169.7; --wx: 1475.5; --wy: 150.7; }
+.note-link-2 { --cx: 1405.9; --cy: 242.7; --wx: 1500.7; --wy: 222; }
+.note-link-3 { --cx: 1423.7; --cy: 315.6; --wx: 1522.9; --wy: 294; }
+.note-link-4 { --cx: 1442.5; --cy: 388.2; --wx: 1573.5; --wy: 359.7; }
+
+.note-link:hover > *,
+.note-link:focus-visible > * { scale: 1.12; }
+.note-link:focus-visible { outline: none; }
+.note-link:focus-visible .note-word {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
 }
 
-.static-section {
-  margin-top: 32px;
-  padding: clamp(20px, 4vw, 36px);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow-clay);
+/* Tick the circle of the page you're on (body[data-view], set by notesPage.js). */
+.circle-on { visibility: hidden; }
+.notes-title > span { display: none; }
+.notes-page[data-view='work'] .notes-title > [data-for='work'],
+.notes-page[data-view='uiux'] .notes-title > [data-for='uiux'],
+.notes-page[data-view='games'] .notes-title > [data-for='games'],
+.notes-page[data-view='about'] .notes-title > [data-for='about'] { display: inline; }
+.notes-page[data-view='work'] .note-link[data-for='work'],
+.notes-page[data-view='uiux'] .note-link[data-for='uiux'],
+.notes-page[data-view='games'] .note-link[data-for='games'],
+.notes-page[data-view='about'] .note-link[data-for='about'] {
+  & .circle-on { visibility: visible; }
+  & .circle-off { visibility: hidden; }
 }
 
-.section-intro {
-  margin-top: -0.2em;
-  color: var(--ink-soft);
+/* ---------- Views ---------- */
+.notes-main {
+  padding: 47em 0 120em;
+  font-size: var(--px);
 }
 
-.static-projects {
-  display: grid;
-  gap: 28px;
-  margin-top: 20px;
+/* Without JavaScript: show all projects and the about card. */
+#uiux,
+#games { display: none; }
+
+.js .notes-view { display: none; }
+.js [data-view='work'] #work,
+.js [data-view='uiux'] #uiux,
+.js [data-view='games'] #games,
+.js [data-view='about'] #about { display: block; }
+
+/* ---------- Project cards ---------- */
+.note-card {
+  width: 1727em;
+  max-width: calc(100% - 24px);
+  margin: 0 auto 85em;
+  padding: 56em 88em 75em;
+  border: max(6em, 3px) solid var(--brown);
+  border-radius: max(78em, 24px);
+  background: var(--paper);
+  box-shadow: 0 max(10em, 4px) 0 #ead4c2;
+  text-align: center;
 }
 
-.static-project {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 24px;
-  align-items: start;
+.note-card-picture {
+  aspect-ratio: 1537 / 738;
+  overflow: hidden;
+  border-radius: max(59em, 16px);
+  background: #7b6d5f;
+}
+.note-card-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.static-project + .static-project {
-  padding-top: 28px;
-  border-top: 2px dashed var(--cream-deep);
+.note-card-caption {
+  margin: 0;
+  padding-top: 1.15em;
+  font: 400 max(48em, 18px)/1.2 var(--fredoka);
+}
+.note-card-year {
+  margin-left: 0.4em;
+  color: var(--brown-soft);
 }
 
-.static-project .project-text p:first-of-type {
-  margin-top: 0;
+.note-card-summary {
+  margin: 0.4em auto 0;
+  max-width: 40em;
+  font-size: max(30em, 15px);
+  font-weight: 600;
+  color: var(--brown-soft);
 }
 
-@media (max-width: 640px) {
-  .static-project {
-    grid-template-columns: 1fr;
-    gap: 14px;
+.note-card .links {
+  justify-content: center;
+  margin: 0.6em 0 0;
+  font-size: max(30em, 15px);
+}
+
+/* About me + contact, in the same card frame. */
+.note-card-text {
+  padding: 80em 120em 90em;
+  text-align: left;
+}
+.note-card-body { font-size: max(32em, 16px); }
+.note-card-text h2 {
+  font: 400 2em/1.2 var(--fredoka);
+}
+.note-card-text .tags li {
+  background: #f8e3cf;
+  color: var(--brown);
+}
+.note-contact {
+  margin-top: 1.5em;
+  padding-top: 1.2em;
+  border-top: 3px dashed #ead4c2;
+}
+
+/* ---------- Phones: note on the right, title paper underneath ---------- */
+@media (max-width: 820px) {
+  .notes-page { --px: calc(100vw / 1300); }
+  .notes-header {
+    --note-x: -660;
+    --note-y: 10;
+    --paper-x: -400;
+    --paper-y: 520;
+    height: 1040em;
+    margin-bottom: -83em;
   }
+  .note-card { padding: 40em 50em 60em; }
+  .note-card-text { padding: 70em 70em 80em; }
 }

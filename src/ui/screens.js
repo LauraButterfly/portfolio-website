@@ -2,8 +2,7 @@ import { motion } from './motion.js';
 
 const screens = {
   menu: document.getElementById('screen-menu'),
-  loading: document.getElementById('screen-loading'),
-  world: document.getElementById('screen-world'),
+  wip: document.getElementById('screen-wip'),
 };
 
 let current = 'menu';
