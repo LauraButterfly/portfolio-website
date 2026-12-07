@@ -1,0 +1,130 @@
+/*
+ * Bunny runner (Play screen), from the Figma frame "Desktop - 4" (1980 x 1024).
+ * src/ui/bunnyRunner.js scales the stage like the menu and draws the game on
+ * the canvas; this file places the score sign, text and Back button.
+ * --oy is the empty space above the 1024px frame on tall windows.
+ */
+.screen-game {
+  overflow: hidden;
+  background: linear-gradient(to bottom, #bbddfd, #cfe3f5);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.game-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 1980px);
+  height: var(--h, 1024px);
+  transform: scale(var(--s, 1));
+  transform-origin: 0 0;
+  pointer-events: none; /* taps go through to the canvas (jump) */
+}
+
+.game-stage .g {
+  position: absolute;
+  margin: 0;
+}
+
+/* ---------- Hanging score sign ---------- */
+.game-sign {
+  top: 0;
+  left: calc(50% + 141px);
+  width: 285px;
+  height: calc(var(--oy, 0px) + 200px);
+}
+.game-rope {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: calc(var(--oy, 0px) + 87px);
+  border: 2.4px solid #7d5c45;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: #da9f7b;
+}
+.game-rope-left { left: 30px; }
+.game-rope-right { left: 240px; }
+.game-sign-board {
+  position: absolute;
+  top: calc(var(--oy, 0px) + 69px);
+  left: 0;
+  width: 284.7px;
+  max-width: none;
+}
+.game-score {
+  position: absolute;
+  top: calc(var(--oy, 0px) + 103px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font: 400 24px/29px 'Fredoka One', var(--font);
+  color: #7d5c45;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Text and Back button ---------- */
+.game-title,
+.game-status {
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: #7d5c45;
+}
+.game-title {
+  top: calc(var(--oy, 0px) + 629px);
+  font: 400 24px/normal 'Fredoka One', var(--font);
+}
+.game-title:focus { outline: none; }
+.game-status {
+  top: calc(var(--oy, 0px) + 585px);
+  font-size: 19px;
+  font-weight: 700;
+  color: #9e826d;
+}
+
+.game-back {
+  top: calc(var(--oy, 0px) + 684px);
+  left: calc(50% - 108.6px);
+  width: 217.2px;
+  height: 69.9px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: scale 180ms var(--ease);
+}
+.game-back img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.game-back span {
+  position: relative;
+  font: 400 24px/1 'Fredoka One', var(--font);
+  color: #7d5c45;
+}
+.game-back:hover,
+.game-back:focus-visible { scale: 1.06; }
+.game-back:active { scale: 1.02; }
+.game-back:focus-visible {
+  outline: 3px solid #7d5c45;
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+/* Phones / portrait: the sign hangs in the middle instead. */
+.game-stage.is-narrow .game-sign { left: calc(50% - 142px); }

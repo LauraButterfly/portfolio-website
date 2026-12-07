@@ -1,41 +1,84 @@
-import { escapeHtml as esc, renderProjectBody, renderAbout, renderContact } from './render.js';
+import { escapeHtml as esc, renderLinks, renderAbout, renderContact } from './render.js';
+
+/** Pages on the sticky note: [view id, word on the note, big title on the paper]. */
+export const NOTE_VIEWS = [
+  ['work', 'Work', 'Portfolio'],
+  ['uiux', 'UI/UX', 'UI/UX'],
+  ['games', 'Games', 'Games'],
+  ['about', 'About me', 'About me'],
+];
+
+const asset = (name) => `/src/assets/notes/${name}`;
+
+function renderCard(project) {
+  return `
+    <article class="note-card" id="project-${esc(project.id)}">
+      <div class="note-card-picture">
+        <img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="384" loading="lazy" decoding="async">
+      </div>
+      <h3 class="note-card-caption">${esc(project.title)} <span class="note-card-year">${esc(project.year)}</span></h3>
+      <p class="note-card-summary">${esc(project.summary)}</p>
+      ${renderLinks(project.links)}
+    </article>`;
+}
 
 /**
- * Builds the main content of static.html from content.js. Runs in Node at
- * build time (and in the dev server), so the static page is plain HTML that
- * works without JavaScript and is easy for search engines to read.
+ * Builds the "Quit" page (static.html) from content.js: the sticky-note
+ * portfolio from the Figma "Frame 1/2" designs. Runs in Node at build time
+ * (and in the dev server), so it is plain HTML that works without JavaScript.
+ * src/content/notesPage.js switches between the views when you tap the note.
  */
 export function renderStaticPage({ site, categories, projects, about, contact }) {
-  const sections = Object.entries(categories)
-    .map(([key, cat]) => {
-      const items = projects.filter((p) => p.category === key);
-      return `
-      <section class="static-section" id="${esc(key)}" aria-labelledby="${esc(key)}-title">
-        <h2 id="${esc(key)}-title">${esc(cat.title)}</h2>
-        <p class="section-intro">${esc(cat.intro)}</p>
-        <div class="static-projects">
-          ${items.map((p) => `<article class="static-project" id="project-${esc(p.id)}">${renderProjectBody(p, 3)}</article>`).join('')}
-        </div>
+  const byCategory = (key) => projects.filter((p) => p.category === key);
+  const projectViews = {
+    work: projects,
+    uiux: byCategory('uiux'),
+    games: byCategory('games'),
+  };
+
+  const views = NOTE_VIEWS.map(([id, , title]) => {
+    const body =
+      id === 'about'
+        ? `<article class="note-card note-card-text"><div class="note-card-body">
+            ${renderAbout(about, 2)}
+            <div class="note-contact">${renderContact(contact, 2)}</div>
+          </div></article>`
+        : projectViews[id].map(renderCard).join('');
+    const intro = categories[id]?.intro;
+    return `
+      <section class="notes-view" id="${id}" aria-label="${esc(title)}">
+        ${intro ? `<p class="visually-hidden">${esc(intro)}</p>` : ''}
+        ${body}
       </section>`;
-    })
-    .join('');
+  }).join('');
+
+  const links = NOTE_VIEWS.map(
+    ([id, word], i) => `
+      <li><a class="note-link note-link-${i + 1}" href="#${id}" data-for="${id}">
+        <img class="note-circle circle-off" src="${asset('circle.svg')}" alt="" draggable="false">
+        <img class="note-circle circle-on" src="${asset('circle-checked.svg')}" alt="" draggable="false">
+        <span class="note-word">${esc(word)}</span>
+      </a></li>`,
+  ).join('');
 
   return `
-    <header class="static-header">
-      <p class="static-kicker">${esc(site.role)}</p>
-      <h1>${esc(site.title)}</h1>
-      <p>${esc(site.tagline)}</p>
-      <nav aria-label="Sections">
-        <ul>
-          ${Object.entries(categories).map(([key, cat]) => `<li><a href="#${esc(key)}">${esc(cat.title)}</a></li>`).join('')}
-          <li><a href="#about">${esc(about.title)}</a></li>
-          <li><a href="#contact">${esc(contact.title)}</a></li>
-        </ul>
-      </nav>
+    <header class="notes-header">
+      <a class="notes-back" href="/" aria-label="Back to the main menu">
+        <img class="notes-back-sticker" src="${asset('back-sticker.svg')}" alt="" draggable="false">
+        <span class="notes-back-word">Back</span>
+      </a>
+
+      <img class="notes-flower" src="${asset('flower.svg')}" alt="" draggable="false">
+      <img class="notes-paper" src="${asset('paper.svg')}" alt="" draggable="false">
+      <h1 class="notes-title">
+        ${NOTE_VIEWS.map(([id, , title]) => `<span data-for="${id}">${esc(title)}</span>`).join('')}
+      </h1>
+      <p class="notes-name">${esc(site.title)}</p>
+
+      <img class="notes-star" src="${asset('star.svg')}" alt="" draggable="false">
+      <img class="notes-sticky" src="${asset('sticky-note.svg')}" alt="" draggable="false">
+      <nav class="notes-nav" aria-label="Portfolio sections"><ul>${links}</ul></nav>
+      <img class="notes-tape" src="${asset('tape.svg')}" alt="" draggable="false">
     </header>
-    <main id="main">
-      ${sections}
-      <section class="static-section" id="about">${renderAbout(about, 2)}</section>
-      <section class="static-section" id="contact">${renderContact(contact, 2)}</section>
-    </main>`;
+    <main id="main" class="notes-main">${views}</main>`;
 }

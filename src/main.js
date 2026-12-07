@@ -1,124 +1,37 @@
 import '@fontsource/fredoka-one';
 import './styles/app.css';
 import './styles/menu.css';
-import { places, placesById } from './places.js';
-import { createOverlay } from './ui/overlay.js';
+import './styles/game.css';
 import { showScreen } from './ui/screens.js';
-import { motion } from './ui/motion.js';
 import { initMenuScene } from './ui/menuScene.js';
+import { initBunnyRunner } from './ui/bunnyRunner.js';
 
 const $ = (id) => document.getElementById(id);
 
 initMenuScene($('menu-stage'));
 
-/** The 3D world, created the first time the user presses Play. */
-let world = null;
-let worldLoading = null;
-
-const overlay = createOverlay($('overlay'), {
-  onOpen: () => world?.setPaused('overlay', true),
-  onClose: () => world?.setPaused('overlay', false),
-});
-
-// ---------- Places buttons (keyboard / screen reader access to the buildings) ----------
-const placesList = $('places');
-for (const place of places) {
-  const li = document.createElement('li');
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'btn btn-pill';
-  button.innerHTML = `<span class="place-dot" aria-hidden="true"></span>`;
-  button.append(`${place.name}`);
-  button.setAttribute('aria-label', `${place.name}: ${place.hint}`);
-  button.querySelector('.place-dot').style.setProperty('--dot', place.color);
-  button.addEventListener('click', () => openPlace(place.id));
-  // Highlight the matching building while the button is hovered or focused.
-  for (const type of ['focus', 'pointerenter']) button.addEventListener(type, () => world?.setFocused(place.id));
-  for (const type of ['blur', 'pointerleave']) button.addEventListener(type, () => world?.setFocused(null));
-  li.append(button);
-  placesList.append(li);
-}
-
-function openPlace(id) {
-  overlay.open(placesById[id].view);
-}
-
-// ---------- Loading screen ----------
-// Fetch the loading screen font early so "Loading..." doesn't change typeface mid-fade.
+// Fetch the title font early so the game text doesn't change typeface mid-fade.
 document.fonts.load("64px 'Fredoka One'");
 
-function showLoadingError(message) {
-  $('loading-error-text').textContent = message;
-  $('loading-error').hidden = false;
-  $('loading-retry').focus();
-}
-
-// Start downloading the Three.js code early, as soon as the user shows intent to play.
-const loadWorldModule = () => (worldLoading ??= import('./world/index.js'));
-
-async function play() {
-  if (world) {
-    await showScreen('world');
-    world.setPaused('screen', false);
-    $('world-title').focus();
-    return;
-  }
-
-  $('loading-error').hidden = true;
-  await showScreen('loading');
-  const startedAt = performance.now();
-
-  try {
-    const { createWorld, isWebGLAvailable } = await loadWorldModule();
-    if (!isWebGLAvailable()) {
-      showLoadingError('Your browser or device can’t display the 3D world. The simple version has everything too.');
-      return;
-    }
-    world = await createWorld({
-      container: $('world-canvas'),
-      labelEl: $('building-label'),
-      places,
-      onSelect: (id) => {
-        fadeHint();
-        openPlace(id);
-      },
-      onInteract: fadeHint,
-    });
-  } catch (error) {
-    console.error(error);
-    worldLoading = null;
-    showLoadingError('Something went wrong while loading the 3D world.');
-    return;
-  }
-
-  // Keep the loading screen up for one full bunny hop so it doesn't just flash.
-  const minimum = motion.reduced ? 0 : 2000;
-  const elapsed = performance.now() - startedAt;
-  if (elapsed < minimum) await new Promise((r) => setTimeout(r, minimum - elapsed));
-
-  // Render while fading in so the island is visible during the transition.
-  world.setPaused('screen', false);
-  await showScreen('world');
-  $('world-title').focus();
-}
-
-function fadeHint() {
-  $('world-hint').classList.add('is-faded');
-}
+// Play: the side-scroller isn't finished yet, so it opens a small bunny runner
+// game instead. (The old 3D world in src/world/ is no longer loaded.)
+const game = initBunnyRunner({
+  canvas: $('game-canvas'),
+  stage: $('game-stage'),
+  scoreEl: $('game-score'),
+  statusEl: $('game-status'),
+});
 
 const playButton = $('play-button');
-playButton.addEventListener('click', play);
-playButton.addEventListener('pointerenter', loadWorldModule, { once: true });
-playButton.addEventListener('focus', loadWorldModule, { once: true });
-$('loading-retry').addEventListener('click', play);
 
-$('menu-button').addEventListener('click', async () => {
-  world?.setPaused('screen', true);
+playButton.addEventListener('click', async () => {
+  game.start();
+  await showScreen('wip');
+  $('wip-title').focus();
+});
+
+$('wip-back').addEventListener('click', async () => {
+  game.stop();
   await showScreen('menu');
   playButton.focus();
 });
-
-// ---------- Pause rendering when nobody can see it ----------
-document.addEventListener('visibilitychange', () => world?.setPaused('hidden', document.hidden));
-
-motion.onChange((reduced) => world?.setReducedMotion(reduced));
