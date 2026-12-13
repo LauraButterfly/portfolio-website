@@ -29,7 +29,40 @@ export const categories = {
   },
 };
 
+/**
+ * A project with `page` and `slides` gets its own page (see projectPage.js):
+ * its card on the portfolio links there, and the slides are shown one at a
+ * time with arrows. Add the page's HTML file to vite.config.js as well.
+ */
 export const projects = [
+  {
+    id: 'ui-of-the-week',
+    category: 'uiux',
+    title: 'UI of the Week',
+    year: '2026',
+    page: '/uiotw.html',
+    brief: 'Every week, we were tasked to design a unique mobile screen containing different elements.',
+    image: '/images/projects/uiotw/title.webp',
+    imageAlt: 'Three phone screens from UI of the Week: a language quiz, a car shop and a 3D printing app',
+    slides: [
+      'Login Page',
+      'Buttons & Sliders',
+      'Bottom Nav Bar',
+      'Progress Bar & App bar',
+      'Text fields',
+      'Date picker',
+      'Checkbox, Switch & Radio Button',
+      'List & Bottom Sheets',
+      'Badge & Snackbar',
+      'Image Carousel',
+      'Tab & Tooltip',
+      'Landing Page',
+    ].map((title, i) => ({
+      title,
+      image: `/images/projects/uiotw/week-${String(i + 1).padStart(2, '0')}.webp`,
+      imageAlt: `UI of the Week ${i + 1}: ${title}`,
+    })),
+  },
   {
     id: 'clay-quest',
     category: 'games',
