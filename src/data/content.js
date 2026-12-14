@@ -143,7 +143,88 @@ export const projects = [
       height: 600,
       cover: '/images/OperationMoo_Project/OperationMoo_Video_Short_MainMenu.mp4',
       note: 'Best played on a computer with a keyboard.',
+      controls: [
+        ['WASD', 'Move the UFO'],
+        ['E', 'Tractor beam (when a cow is in range)'],
+        ['Space / Click', 'Stop the marker in the minigame'],
+        ['Esc', 'Pause'],
+      ],
     },
+    // "From idea to final game": what changed from the design document.
+    story: {
+      title: 'From Idea to Final Game',
+      intro:
+        'Before building the game, I wrote a design document with the idea, mechanics, controls and scope. The inhabitants of planet Meowcury have run out of milk, so a cute alien cat flies to Earth to abduct as many cows as possible. Some things changed along the way:',
+      changes: [
+        {
+          title: 'A new abduction minigame',
+          text: "My first idea was inspired by the fishing minigame in Stardew Valley. I switched to a timing-based minigame with three results, Perfect, Good and Miss, because it was much easier to balance within the project's scope.",
+        },
+        {
+          title: 'Stunned cows instead of penalties',
+          text: "Instead of losing points, a missed cow is stunned for a moment with spinning stars around its head and can't be abducted again until it recovers.",
+        },
+        {
+          title: 'Rewards instead of combos',
+          text: 'The planned combo bonus was cut for time. Instead, a Perfect gives +100 points and +3 seconds, and a Good gives +50 points.',
+        },
+        {
+          title: 'A cow spawner',
+          text: "Not in the original plan: cows respawn at spawn points the player can't currently see, so there are always cows to find while chasing a new high score.",
+        },
+        {
+          title: 'Countdown and feedback',
+          text: 'Also new: a 3-2-1-GO countdown before each round, and Perfect, Good or Miss text that shows what you earned.',
+        },
+      ],
+    },
+    // Drawings shown in "Art I Made". `pixel: true` keeps pixel art sharp when scaled.
+    art: {
+      title: 'Art I Made',
+      intro:
+        'The farm, the cows and the environment come from an asset pack. I drew the main menu background, the title and the UFO myself, and customized the button and UI colors.',
+      items: [
+        {
+          src: '/images/OperationMoo_Project/art/main-menu.webp',
+          width: 1920,
+          height: 1080,
+          alt: 'Pixel-art main menu: an alien cat in a UFO abducting a cow above a farm at night',
+          caption: 'Main menu background',
+          wide: true,
+        },
+        {
+          src: '/images/OperationMoo_Project/art/title.webp',
+          width: 724,
+          height: 300,
+          alt: 'The Operation: Moo logo in green and pink pixel letters',
+          caption: 'Title',
+          pixel: true,
+        },
+        {
+          src: '/images/OperationMoo_Project/art/ufo-final.webp',
+          width: 540,
+          height: 380,
+          alt: 'The final UFO sprite with the green alien cat inside',
+          caption: 'UFO sprite',
+          pixel: true,
+        },
+        {
+          src: '/images/OperationMoo_Project/art/ufo-mockups.webp',
+          width: 456,
+          height: 560,
+          alt: 'Two UFO mockups: an earlier, bigger design above the final small sprite',
+          caption: 'UFO mockups',
+          pixel: true,
+        },
+      ],
+    },
+    credits: [
+      {
+        text: 'Farm, cow and environment assets:',
+        label: 'Tiny Farm RPG by maevedevs',
+        href: 'https://maevedevs.itch.io/farm-rpg',
+      },
+    ],
     // Long videos live on YouTube (files over 25 MB can't be deployed); give the video's id.
     video: { youtube: 'p8XaiqDnKCc', title: 'Gameplay' },
     clips: [
