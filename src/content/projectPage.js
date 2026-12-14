@@ -91,7 +91,64 @@ export function renderProjectPage({ projects }, id) {
             </section>`
           : ''
       }
+      ${project.story ? renderStory(project.story) : ''}
+      ${project.art ? renderArt(project.art) : ''}
+      ${project.credits?.length ? renderCredits(project.credits) : ''}
     </main>`;
+}
+
+/** "From idea to final game": an intro and a numbered list of what changed. */
+function renderStory(story) {
+  return `
+    <section class="project-section" aria-labelledby="story-title">
+      <h2 class="project-section-title" id="story-title">${esc(story.title)}</h2>
+      <div class="project-card project-text-card"><div class="project-text-body">
+        ${story.intro ? `<p class="project-text-intro">${esc(story.intro)}</p>` : ''}
+        <ol class="project-changes">
+          ${story.changes
+            .map((c) => `<li><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`)
+            .join('')}
+        </ol>
+      </div></div>
+    </section>`;
+}
+
+/** A gallery of drawings; `wide` items span the full row, `pixel` items stay crisp. */
+function renderArt(art) {
+  return `
+    <section class="project-section" aria-labelledby="art-title">
+      <h2 class="project-section-title" id="art-title">${esc(art.title)}</h2>
+      ${art.intro ? `<p class="project-section-intro">${esc(art.intro)}</p>` : ''}
+      <div class="project-art">
+        ${art.items
+          .map(
+            (item) => `
+          <figure class="project-card project-art-item${item.wide ? ' is-wide' : ''}">
+            <div class="project-art-picture${item.pixel ? ' is-pixel' : ''}">
+              <img src="${esc(item.src)}" alt="${esc(item.alt)}" width="${Number(item.width)}" height="${Number(item.height)}" loading="lazy" decoding="async">
+            </div>
+            ${item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : ''}
+          </figure>`,
+          )
+          .join('')}
+      </div>
+    </section>`;
+}
+
+/** Small "Credits" list, e.g. for asset packs. */
+function renderCredits(credits) {
+  return `
+    <section class="project-credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <ul>
+        ${credits
+          .map(
+            (c) =>
+              `<li>${esc(c.text)} <a href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${esc(c.label)}</a></li>`,
+          )
+          .join('')}
+      </ul>
+    </section>`;
 }
 
 /** The prototype video, in the same card frame as the slides. Muted, so browsers let it autoplay. */
@@ -125,10 +182,17 @@ function renderGame(game, title) {
             <span>Play ${esc(title)}</span>
           </a>
         </div>
-        <figcaption class="project-game-bar">
+        <div class="project-game-bar">
           ${game.note ? `<span class="project-game-note">${esc(game.note)}</span>` : '<span></span>'}
           <button type="button" class="project-game-fullscreen" hidden>Fullscreen</button>
-        </figcaption>
+        </div>
+        ${
+          game.controls?.length
+            ? `<dl class="project-controls" aria-label="Controls">
+                ${game.controls.map(([key, action]) => `<div><dt><kbd>${esc(key)}</kbd></dt><dd>${esc(action)}</dd></div>`).join('')}
+              </dl>`
+            : ''
+        }
       </figure>
     </section>`;
 }
