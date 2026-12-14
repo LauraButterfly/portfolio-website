@@ -19,6 +19,8 @@ const start = () => {
     }
   });
 
+  initGame();
+
   const root = document.querySelector('.slides');
   if (!root) return;
   const slides = [...root.querySelectorAll('.slide')];
@@ -72,6 +74,36 @@ const start = () => {
 
   show(fromHash(), { updateHash: false });
 };
+
+/**
+ * "Play the game": swap the cover for the game (an iframe) on click, so the
+ * big game files only download when someone wants to play. Without
+ * JavaScript the Play link simply opens the game on its own page.
+ */
+function initGame() {
+  const frame = document.querySelector('.project-game-frame');
+  if (!frame) return;
+  const startLink = frame.querySelector('.project-game-start');
+  const fullscreen = frame.closest('.project-game').querySelector('.project-game-fullscreen');
+
+  startLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = frame.dataset.gameSrc;
+    iframe.title = `${frame.dataset.gameTitle} (game)`;
+    iframe.allow = 'fullscreen; autoplay; gamepad';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    frame.classList.add('is-playing');
+    iframe.addEventListener('load', () => iframe.focus());
+    iframe.focus();
+    if (frame.requestFullscreen) fullscreen.hidden = false;
+  });
+
+  fullscreen.addEventListener('click', () => {
+    frame.requestFullscreen?.().catch(() => {});
+  });
+}
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
 else start();

@@ -79,6 +79,7 @@ export function renderProjectPage({ projects }, id) {
             </section>`
           : ''
       }
+      ${project.game ? renderGame(project.game, project.title) : ''}
       ${project.video ? renderVideo(project.video) : ''}
       ${(project.clips ?? []).map(renderClip).join('')}
       ${(project.sections ?? []).map(renderSection).join('')}
@@ -106,6 +107,30 @@ function renderVideo(video) {
       </div>
       ${video.title ? `<figcaption class="slide-caption">${esc(video.title)}</figcaption>` : ''}
     </figure>`;
+}
+
+/**
+ * A playable web game. Shows a cover with a Play button; slides.js swaps in
+ * the game (an iframe) on click, so the big game files only load if wanted.
+ */
+function renderGame(game, title) {
+  return `
+    <section class="project-section project-game-section" aria-labelledby="play-title">
+      <h2 class="project-section-title" id="play-title">Play the game</h2>
+      <figure class="project-card project-game">
+        <div class="project-game-frame" style="aspect-ratio: ${Number(game.width)} / ${Number(game.height)}" data-game-src="${esc(game.src)}" data-game-title="${esc(title)}">
+          ${game.cover ? `<video class="project-game-cover" src="${esc(game.cover)}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}
+          <a class="project-game-start" href="${esc(game.src)}" role="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            <span>Play ${esc(title)}</span>
+          </a>
+        </div>
+        <figcaption class="project-game-bar">
+          ${game.note ? `<span class="project-game-note">${esc(game.note)}</span>` : '<span></span>'}
+          <button type="button" class="project-game-fullscreen" hidden>Fullscreen</button>
+        </figcaption>
+      </figure>
+    </section>`;
 }
 
 /** A short looping clip with a heading above it, e.g. one game mechanic. */
