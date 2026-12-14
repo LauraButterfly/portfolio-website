@@ -136,6 +136,14 @@ export const projects = [
     brief:
       'Moo is a 2D pixel-art arcade game created in Unity. Players control a cat alien piloting a UFO and must abduct as many cows as possible before time runs out. Successful abductions require completing a timing-based minigame, with better results rewarding additional points and time.',
     links: [{ label: 'View on GitHub', href: 'https://github.com/LauraButterfly/Operation-Moo' }],
+    // Playable Unity Web build (in public/games/operation-moo). It only loads after a click.
+    game: {
+      src: '/games/operation-moo/index.html',
+      width: 960,
+      height: 600,
+      cover: '/images/OperationMoo_Project/OperationMoo_Video_Short_MainMenu.mp4',
+      note: 'Best played on a computer with a keyboard.',
+    },
     // Long videos live on YouTube (files over 25 MB can't be deployed); give the video's id.
     video: { youtube: 'p8XaiqDnKCc', title: 'Gameplay' },
     clips: [
