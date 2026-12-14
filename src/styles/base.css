@@ -4,7 +4,7 @@
 :root {
   color-scheme: light;
 
-  /* Palette – keep in sync with src/world/palette.js */
+  /* Palette */
   --cream: #fff8ef;
   --cream-deep: #f8ead8;
   --peach: #ffc9b3;
@@ -163,7 +163,7 @@ a {
   font-size: 1.1rem;
 }
 
-/* Content shared by overlays and the static page */
+/* Content shared by the portfolio pages */
 .tags {
   display: flex;
   flex-wrap: wrap;

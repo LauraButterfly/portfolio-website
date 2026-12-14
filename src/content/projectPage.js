@@ -43,7 +43,7 @@ export function renderProjectPage({ projects }, id) {
         <span class="notes-back-word">Back</span>
       </a>
       <img class="project-paper" src="${asset('title-paper.svg')}" alt="" draggable="false">
-      <h1 class="project-title">${esc(project.title)}</h1>
+      <h1 class="project-title${project.title.length > 14 ? ' project-title-long' : ''}">${esc(project.title)}</h1>
       <img class="project-tag" src="${asset('tag.svg')}" alt="" draggable="false">
       <p class="project-tag-text">
         <span class="project-tag-category">${esc(CATEGORY_LABELS[project.category] ?? project.category)}</span>
@@ -56,17 +56,88 @@ export function renderProjectPage({ projects }, id) {
         project.brief
           ? `<section class="project-brief" aria-labelledby="brief-title">
               <h2 id="brief-title">Project brief</h2>
-              <p>${esc(project.brief)}</p>
+              ${[project.brief].flat().map((p) => `<p>${esc(p)}</p>`).join('')}
+              ${
+                project.links?.length
+                  ? `<p class="project-links">${project.links
+                      .map((l) => `<a class="project-link" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`)
+                      .join('')}</p>`
+                  : ''
+              }
             </section>`
           : ''
       }
-      <section class="slides" aria-roledescription="carousel" aria-label="${esc(project.title)} screens">
-        <div class="slides-card">
-          <ul class="slides-list" id="slides">${items}</ul>
-        </div>
-        ${arrow('prev', 'Previous screen')}
-        ${arrow('next', 'Next screen')}
-        <p class="slides-count visually-hidden" aria-live="polite"></p>
-      </section>
+      ${
+        slides.length
+          ? `<section class="slides" aria-roledescription="carousel" aria-label="${esc(project.title)} screens">
+              <div class="slides-card">
+                <ul class="slides-list" id="slides">${items}</ul>
+              </div>
+              ${arrow('prev', 'Previous screen')}
+              ${arrow('next', 'Next screen')}
+              <p class="slides-count visually-hidden" aria-live="polite"></p>
+            </section>`
+          : ''
+      }
+      ${project.video ? renderVideo(project.video) : ''}
+      ${(project.clips ?? []).map(renderClip).join('')}
+      ${(project.sections ?? []).map(renderSection).join('')}
+      ${
+        project.prototype
+          ? `<section class="project-section" aria-labelledby="prototype-title">
+              <h2 class="project-section-title" id="prototype-title">${esc(project.prototype.title ?? 'Prototype')}</h2>
+              ${renderEmbed(project.prototype, `${project.title}: interactive prototype`, ' project-embed-proto')}
+            </section>`
+          : ''
+      }
     </main>`;
+}
+
+/** The prototype video, in the same card frame as the slides. Muted, so browsers let it autoplay. */
+function renderVideo(video) {
+  // A YouTube video (`youtube: id`) uses the privacy-friendly youtube-nocookie player.
+  const player = video.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(video.youtube)}?rel=0" title="${esc(video.title ?? 'Video')} (YouTube)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+    : `<video src="${esc(video.src)}" width="1440" height="1080" controls autoplay muted loop playsinline preload="metadata"></video>`;
+  return `
+    <figure class="project-card project-video">
+      <div class="slide-picture">
+        ${player}
+      </div>
+      ${video.title ? `<figcaption class="slide-caption">${esc(video.title)}</figcaption>` : ''}
+    </figure>`;
+}
+
+/** A short looping clip with a heading above it, e.g. one game mechanic. */
+function renderClip(clip, i) {
+  const id = `clip-${i + 1}`;
+  return `
+    <section class="project-section" aria-labelledby="${id}">
+      <h2 class="project-section-title" id="${id}">${esc(clip.title)}</h2>
+      ${renderVideo({ src: clip.src })}
+    </section>`;
+}
+
+/** A Figma embed (or any iframe) in the card frame, with an optional label above. */
+function renderEmbed(embed, title, extraClass = '') {
+  return `
+    <figure class="project-card project-embed${extraClass}">
+      ${embed.label ? `<figcaption class="project-embed-label">${esc(embed.label)}</figcaption>` : ''}
+      <div class="project-embed-frame">
+        <iframe src="${esc(embed.src)}" title="${esc(embed.label ? `${title} (${embed.label})` : title)}" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </figure>`;
+}
+
+/** "Project 1: User Research … (2 weeks)" and its embeds. */
+function renderSection(section, i) {
+  const id = `phase-${i + 1}`;
+  return `
+    <section class="project-section" aria-labelledby="${id}">
+      <h2 class="project-section-title" id="${id}">
+        <span class="project-section-number">Project ${i + 1}:</span> ${esc(section.title)}
+        ${section.duration ? `<span class="project-section-duration">(${esc(section.duration)})</span>` : ''}
+      </h2>
+      ${section.embeds.map((embed) => renderEmbed(embed, section.title)).join('')}
+    </section>`;
 }

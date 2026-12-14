@@ -208,3 +208,103 @@
   .project-brief { margin-left: 60em; width: auto; max-width: none; margin-right: 60em; }
   .slides-card { padding: 40em 40em 30em; }
 }
+
+/* ---------- Case study pages: video, phase headings and Figma embeds ---------- */
+.project-title-long { font-size: calc(80 * var(--px)); top: calc(100 * var(--px)); }
+
+.project-brief p + p { margin-top: calc(-20 * var(--px)); }
+
+/* Same card frame as the slides. */
+.project-card {
+  width: 1736em;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 55em 62em 34em;
+  border: max(6em, 3px) solid var(--brown);
+  border-radius: max(78em, 24px);
+  background: var(--paper);
+  box-shadow: 0 max(10em, 4px) 0 #ead4c2;
+  text-align: center;
+}
+.project-card + .project-card { margin-top: 70em; }
+.project-video video,
+.project-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  background: #7b6d5f;
+}
+
+.project-section {
+  margin-top: 130em;
+}
+.project-section-title {
+  width: calc(1600 * var(--px));
+  max-width: calc(100% - 48px);
+  margin: 0 auto calc(36 * var(--px));
+  font: 400 max(calc(48 * var(--px)), 20px)/1.25 var(--fredoka);
+  text-wrap: balance;
+}
+.project-section-number { color: var(--brown-soft); }
+.project-section-duration {
+  font-size: 0.75em;
+  color: var(--brown-soft);
+  white-space: nowrap;
+}
+
+.project-embed { padding-bottom: 55em; }
+.project-embed-label {
+  margin: 0 0 calc(28 * var(--px));
+  font: 400 max(calc(40 * var(--px)), 18px)/1.2 var(--fredoka);
+}
+.project-embed-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: max(59em, 16px);
+  background: #e9e3dc;
+}
+.project-embed-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* The clickable prototype is a phone screen: give it more height. */
+.project-embed-proto .project-embed-frame { aspect-ratio: 4 / 3; }
+
+@media (max-width: 820px) {
+  .project-card { padding: 40em 40em 30em; }
+  .project-embed-frame { aspect-ratio: 4 / 5; }
+  .project-embed-proto .project-embed-frame { aspect-ratio: 9 / 16; }
+}
+
+/* Buttons under the brief, e.g. "View on GitHub". */
+.project-brief .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: calc(10 * var(--px)) 0 calc(50 * var(--px));
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 max(calc(36 * var(--px)), 22px);
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--paper);
+  font: 400 max(calc(32 * var(--px)), 17px)/1 var(--fredoka);
+  text-decoration: none;
+  box-shadow: 0 5px 0 #5c4232;
+  transition:
+    translate 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.project-link:hover { translate: 0 -2px; box-shadow: 0 7px 0 #5c4232; }
+.project-link:active { translate: 0 3px; box-shadow: 0 2px 0 #5c4232; }
+.project-link:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}

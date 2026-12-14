@@ -38,13 +38,13 @@ function staticContentPlugin() {
 export default defineConfig({
   plugins: [staticContentPlugin()],
   build: {
-    // Room for a big game chunk later (the old 3D world was ~170 kB gzipped).
-    chunkSizeWarningLimit: 800,
     rolldownOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         static: resolve(import.meta.dirname, 'static.html'),
         uiotw: resolve(import.meta.dirname, 'uiotw.html'),
+        hiddenTeas: resolve(import.meta.dirname, 'hidden-teas.html'),
+        operationMoo: resolve(import.meta.dirname, 'operation-moo.html'),
       },
     },
   },

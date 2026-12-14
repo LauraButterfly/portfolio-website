@@ -18,7 +18,12 @@ function renderCard(project) {
   return `
     <article class="note-card${project.page ? ' note-card-linked' : ''}" id="project-${esc(project.id)}">
       <div class="note-card-picture">
-        <img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="600" loading="lazy" decoding="async">
+        ${
+          project.cardVideo
+            ? // A silent looping preview; notesPage.js pauses it for people who prefer reduced motion.
+              `<video src="${esc(project.cardVideo)}" width="800" height="600" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="${esc(project.imageAlt)}"></video>`
+            : `<img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="600" loading="lazy" decoding="async">`
+        }
       </div>
       <h3 class="note-card-caption">${title} <span class="note-card-year">${esc(project.year)}</span></h3>
     </article>`;
@@ -45,7 +50,9 @@ export function renderStaticPage({ site, categories, projects, about, contact })
             ${renderAbout(about, 2)}
             <div class="note-contact">${renderContact(contact, 2)}</div>
           </div></article>`
-        : `<div class="note-grid">${projectViews[id].map(renderCard).join('')}</div>`;
+        : projectViews[id].length
+          ? `<div class="note-grid">${projectViews[id].map(renderCard).join('')}</div>`
+          : '<p class="note-empty">Projects coming soon!</p>';
     const intro = categories[id]?.intro;
     return `
       <section class="notes-view" id="${id}" aria-label="${esc(title)}">

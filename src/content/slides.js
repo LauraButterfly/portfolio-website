@@ -1,11 +1,24 @@
 /**
- * Project page slides (e.g. uiotw.html): one screen at a time, changed with
+ * Project pages (uiotw.html, hidden-teas.html): the Back sticker, and the slides: one screen at a time, changed with
  * the arrow buttons, the ← → keys or a swipe. The URL hash (#slide-3) keeps
  * your place. Without JavaScript every slide is shown (see project.css).
  */
 document.documentElement.classList.add('js');
 
 const start = () => {
+  // Back: return to the portfolio as you left it (same view and scroll), if you came from there.
+  const back = document.querySelector('.notes-back');
+  back?.addEventListener('click', (event) => {
+    let ref = null;
+    try {
+      ref = new URL(document.referrer);
+    } catch {}
+    if (ref && ref.origin === location.origin && ref.pathname.endsWith('/static.html') && history.length > 1) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+
   const root = document.querySelector('.slides');
   if (!root) return;
   const slides = [...root.querySelectorAll('.slide')];
@@ -56,19 +69,6 @@ const start = () => {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
   });
   card.addEventListener('pointercancel', () => (startX = null));
-
-  // Back: return to the portfolio as you left it (same view and scroll), if you came from there.
-  const back = document.querySelector('.notes-back');
-  back?.addEventListener('click', (event) => {
-    let ref = null;
-    try {
-      ref = new URL(document.referrer);
-    } catch {}
-    if (ref && ref.origin === location.origin && ref.pathname.endsWith('/static.html') && history.length > 1) {
-      event.preventDefault();
-      history.back();
-    }
-  });
 
   show(fromHash(), { updateHash: false });
 };

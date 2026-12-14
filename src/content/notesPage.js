@@ -21,8 +21,22 @@ const show = (view) => {
   }
 };
 
+/** Card preview videos loop silently, except for people who prefer reduced motion. */
+const calmVideos = () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => {
+    for (const video of document.querySelectorAll('.note-card-picture video')) {
+      if (reduce.matches) video.pause();
+      else video.play().catch(() => {});
+    }
+  };
+  apply();
+  reduce.addEventListener('change', apply);
+};
+
 const start = () => {
   show(viewFromHash());
+  calmVideos();
 
   for (const link of document.querySelectorAll('.note-link')) {
     link.addEventListener('click', (event) => {

@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip-link" href="/static.html">Skip to the simple version of this portfolio</a>
+    <a class="skip-link" href="/static.html">Skip to the portfolio</a>
 
     <main>
       <!-- 1. Main menu: layers from the Figma "Title Screen", listed back to front.
@@ -29,12 +29,12 @@
           <img class="m beam-right" src="/src/assets/menu/beam-right.webp" alt="" draggable="false" />
           <img class="m beam-left" src="/src/assets/menu/beam-left.webp" alt="" draggable="false" />
           <img class="m pillar-left" src="/src/assets/menu/pillar-left.webp" alt="" draggable="false" />
-          <button type="button" class="m menu-button play" id="play-button">
+          <a class="m menu-button play" href="/static.html" id="play-button">
             <img src="/src/assets/menu/play.webp" alt="Play" draggable="false" />
-          </button>
-          <a class="m menu-button quit" href="/static.html" id="quit-button">
-            <img src="/src/assets/menu/quit.webp" alt="Quit" draggable="false" />
           </a>
+          <button type="button" class="m menu-button quit" id="quit-button" aria-haspopup="dialog" aria-controls="quit-dialog">
+            <img src="/src/assets/menu/quit.webp" alt="Quit" draggable="false" />
+          </button>
           <img class="m plants-left" src="/src/assets/menu/plants-left.webp" alt="" draggable="false" />
           <img class="m plants-right" src="/src/assets/menu/plants-right.webp" alt="" draggable="false" />
           <img class="m pillar-right" src="/src/assets/menu/pillar-right.webp" alt="" draggable="false" />
@@ -52,27 +52,18 @@
         </div>
       </section>
 
-      <!-- 2. Play: a small bunny runner while the real game is a work in progress.
-           Built from the Figma frame "Desktop - 4"; logic in src/ui/bunnyRunner.js.
-           (The old 3D world code is still in src/world/ but nothing loads it.) -->
-      <section id="screen-wip" class="screen screen-game" hidden aria-labelledby="wip-title">
-        <canvas class="game-canvas" id="game-canvas" aria-hidden="true"></canvas>
-        <div class="game-stage" id="game-stage">
-          <div class="g game-sign">
-            <span class="game-rope game-rope-left" aria-hidden="true"></span>
-            <span class="game-rope game-rope-right" aria-hidden="true"></span>
-            <img class="game-sign-board" src="/src/assets/game/score-sign.svg" alt="" draggable="false" />
-            <p class="game-score">Score<br /><span id="game-score">000000</span></p>
-          </div>
-          <h2 id="wip-title" class="g game-title" tabindex="-1">This page is under construction</h2>
-          <p class="g game-status" id="game-status" aria-live="polite">Press Space to jump over the bushes</p>
-          <button type="button" class="g game-back" id="wip-back">
-            <img src="/src/assets/game/button.svg" alt="" draggable="false" />
-            <span>Back</span>
-          </button>
-        </div>
-      </section>
     </main>
+
+    <!-- Quit: "Already leaving?" pop-up (opened by src/main.js). -->
+    <dialog class="quit-dialog" id="quit-dialog" aria-labelledby="quit-title" aria-describedby="quit-text">
+      <button type="button" class="quit-close" id="quit-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <h2 class="quit-title" id="quit-title">Already Leaving?</h2>
+      <p class="quit-text" id="quit-text">Press Play to discover my projects, or get in touch if you'd like to connect.</p>
+      <!-- Contact Me doesn't lead anywhere yet: give it an href (or a page) when it's ready. -->
+      <button type="button" class="quit-contact" id="quit-contact">Contact Me</button>
+    </dialog>
 
 
     <noscript>

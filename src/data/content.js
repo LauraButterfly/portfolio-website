@@ -1,7 +1,7 @@
 /**
- * All portfolio content lives here. Both the 3D site's overlays and the
- * static page (static.html) are generated from this file, so you only ever
- * edit text in one place.
+ * All portfolio content lives here. The portfolio page (static.html) and the
+ * project pages (uiotw.html, hidden-teas.html) are generated from this file,
+ * so you only ever edit text in one place.
  *
  * Keep this file free of imports: the static page build loads it directly
  * in Node (see vite.config.js).
@@ -15,17 +15,15 @@ export const site = {
   tagline: 'I design and build playful, accessible digital experiences.',
 };
 
-/** Project categories. `building` is the id of the 3D building that opens it. */
+/** Project categories (the intro is read out to screen readers on each view). */
 export const categories = {
   games: {
     title: 'Game projects',
     intro: 'Small games, jams and interactive experiments.',
-    building: 'arcade',
   },
   uiux: {
     title: 'UI/UX projects',
     intro: 'Research, interface design and prototypes.',
-    building: 'studio',
   },
 };
 
@@ -35,6 +33,70 @@ export const categories = {
  * time with arrows. Add the page's HTML file to vite.config.js as well.
  */
 export const projects = [
+  {
+    id: 'hidden-teas',
+    category: 'uiux',
+    title: 'Hidden Teas App',
+    year: '2026',
+    page: '/hidden-teas.html',
+    // Card: a short looping video instead of a picture (4:3, like the images).
+    cardVideo: '/images/HiddenTea_Project/HiddenTea_Video_Short.mp4',
+    imageAlt: 'Short preview of the Hidden Teas app',
+    brief: [
+      'Over the course of the semester, we were tasked with designing a mobile application from concept to final prototype. Working in a team of two, we developed Hidden Teas, a mobile app that helps tea enthusiasts discover and shop from local tea brands across California.',
+      'Our goal was to support small, independent tea businesses by increasing their digital visibility while providing customers with an easy and enjoyable way to explore, discover, and purchase locally sourced teas.',
+    ],
+    video: {
+      src: '/images/HiddenTea_Project/HiddenTea_Video_Long.mp4',
+      title: 'Prototype walkthrough',
+    },
+    // Each phase gets a heading and one or more Figma embeds (the src of the embed code).
+    sections: [
+      {
+        title: 'User Research, Competitor User Flow & Analysis',
+        duration: '2 weeks',
+        embeds: [
+          { src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=234-1416&embed-host=share' },
+        ],
+      },
+      {
+        title: 'Personas, User Flows & Wireframing',
+        duration: '3 weeks',
+        embeds: [
+          { src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=0-1&embed-host=share' },
+        ],
+      },
+      {
+        title: 'Prototyping, Low-Fidelity User Testing',
+        duration: '2 weeks',
+        embeds: [
+          { src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=134-2255&embed-host=share' },
+          {
+            label: 'Updated after feedback',
+            src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=297-1627&embed-host=share',
+          },
+        ],
+      },
+      {
+        title: 'Mood boards, High-fidelity UI & Design Systems',
+        duration: '4 weeks',
+        embeds: [
+          { src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=648-1150&embed-host=share' },
+        ],
+      },
+      {
+        title: 'Interactive Prototype and User Testing Round 2',
+        duration: '2 weeks',
+        embeds: [
+          { src: 'https://embed.figma.com/design/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=1178-4394&embed-host=share' },
+        ],
+      },
+    ],
+    prototype: {
+      title: 'Try the prototype',
+      src: 'https://embed.figma.com/proto/ySV79zUoU6TvApyf1bnIOR/Projects?node-id=1265-18008&viewport=-2976%2C169%2C0.55&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1265%3A18008&page-id=1265%3A13030&embed-host=share',
+    },
+  },
   {
     id: 'ui-of-the-week',
     category: 'uiux',
@@ -64,106 +126,44 @@ export const projects = [
     })),
   },
   {
-    id: 'clay-quest',
+    id: 'operation-moo',
     category: 'games',
-    title: 'Clay Quest',
+    title: 'Operation: Moo',
     year: '2026',
-    summary: 'A cozy puzzle platformer made in a 48-hour game jam.',
-    description: [
-      'Placeholder text: describe the idea, your role and the team here.',
-      'What was the hardest problem and how did you solve it? What would you do differently next time?',
+    page: '/operation-moo.html',
+    cardVideo: '/images/OperationMoo_Project/OperationMoo_Video_Short_MainMenu.mp4',
+    imageAlt: 'The main menu of Operation: Moo',
+    brief:
+      'Moo is a 2D pixel-art arcade game created in Unity. Players control a cat alien piloting a UFO and must abduct as many cows as possible before time runs out. Successful abductions require completing a timing-based minigame, with better results rewarding additional points and time.',
+    links: [{ label: 'View on GitHub', href: 'https://github.com/LauraButterfly/Operation-Moo' }],
+    // Long videos live on YouTube (files over 25 MB can't be deployed); give the video's id.
+    video: { youtube: 'p8XaiqDnKCc', title: 'Gameplay' },
+    clips: [
+      {
+        title: 'Beat the Minigame and Abduct Cows',
+        src: '/images/OperationMoo_Project/OperationMoo_Video_Clip_Cow_Abduction.mp4',
+      },
     ],
-    tags: ['Unity', 'C#', 'Game jam'],
-    image: '/images/projects/clay-quest.svg',
-    imageAlt: 'Placeholder illustration for Clay Quest',
-    links: [{ label: 'Play it', href: '#' }],
-  },
-  {
-    id: 'pixel-garden',
-    category: 'games',
-    title: 'Pixel Garden',
-    year: '2025',
-    summary: 'A relaxing idle game about growing a tiny garden.',
-    description: [
-      'Placeholder text: explain the core loop and the mechanics.',
-      'Mention tools, engine and anything you learned about game feel.',
-    ],
-    tags: ['Godot', 'GDScript'],
-    image: '/images/projects/pixel-garden.svg',
-    imageAlt: 'Placeholder illustration for Pixel Garden',
-    links: [{ label: 'Source code', href: '#' }],
-  },
-  {
-    id: 'orbit-hop',
-    category: 'games',
-    title: 'Orbit Hop',
-    year: '2025',
-    summary: 'A one-button browser game about jumping between planets.',
-    description: ['Placeholder text: describe the project.'],
-    tags: ['JavaScript', 'Canvas'],
-    image: '/images/projects/orbit-hop.svg',
-    imageAlt: 'Placeholder illustration for Orbit Hop',
-    links: [],
-  },
-  {
-    id: 'study-buddy',
-    category: 'uiux',
-    title: 'Study Buddy App',
-    year: '2026',
-    summary: 'Mobile app concept that helps students plan focused study sessions.',
-    description: [
-      'Placeholder text: problem statement, users and research methods.',
-      'Show the process: personas, wireframes, usability tests and the final design.',
-    ],
-    tags: ['Figma', 'User research', 'Prototyping'],
-    image: '/images/projects/study-buddy.svg',
-    imageAlt: 'Placeholder illustration for Study Buddy App',
-    links: [{ label: 'Case study', href: '#' }],
-  },
-  {
-    id: 'museum-kiosk',
-    category: 'uiux',
-    title: 'Museum Kiosk Redesign',
-    year: '2025',
-    summary: 'Accessible touch interface for a local museum.',
-    description: [
-      'Placeholder text: describe constraints, accessibility goals and results.',
-    ],
-    tags: ['Accessibility', 'Interaction design'],
-    image: '/images/projects/museum-kiosk.svg',
-    imageAlt: 'Placeholder illustration for Museum Kiosk Redesign',
-    links: [],
-  },
-  {
-    id: 'design-system',
-    category: 'uiux',
-    title: 'Tiny Design System',
-    year: '2025',
-    summary: 'A small component library with tokens, docs and dark mode.',
-    description: ['Placeholder text: describe the project.'],
-    tags: ['Design systems', 'CSS'],
-    image: '/images/projects/design-system.svg',
-    imageAlt: 'Placeholder illustration for Tiny Design System',
-    links: [],
   },
 ];
 
 export const about = {
-  title: 'About me',
+  title: "Hey, I'm Laura!",
   paragraphs: [
-    'Placeholder text: Hi! I study computer science with a focus on UI/UX design.',
-    'This is aplaceholder for the second paragraph.',
+    "I'm 24 years old and currently studying Media Informatics at Karlsruhe University of Applied Sciences in Germany.",
+    "I've always loved being creative, and what excites me most about my field is the opportunity to combine creativity with technology. I'm particularly interested in UI/UX design, game design, and game development.",
+    'I enjoy bringing ideas to life, experimenting with different visual styles, and creating interactive experiences that are both meaningful and fun to explore.',
+    "I'm always curious to learn something new, challenge myself, and find creative ways to solve problems.",
   ],
-  skills: ['UI/UX design', 'Figma', 'JavaScript', 'Three.js', 'Game development', 'User research'],
+  skills: [],
 };
 
+/** Shown under About me. Add `email` or `intro` here to show those too. */
 export const contact = {
-  title: 'Contact',
-  intro: 'Placeholder text: I am always happy to chat about projects, internships or games.',
-  email: 'hello@example.com',
+  title: 'Find me online',
   links: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Dribbble', href: 'https://dribbble.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/laura-rissler-27a054332' },
+    { label: 'Dribbble', href: 'https://dribbble.com/laura-butterfly' },
+    { label: 'GitHub', href: 'https://github.com/LauraButterfly' },
   ],
 };
