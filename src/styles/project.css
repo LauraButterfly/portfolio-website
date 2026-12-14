@@ -226,7 +226,8 @@
   box-shadow: 0 max(10em, 4px) 0 #ead4c2;
   text-align: center;
 }
-.project-card + .project-card { margin-top: 70em; }
+.project-card + .project-card,
+.project-game-section + .project-card { margin-top: 70em; }
 .project-video video,
 .project-video iframe {
   display: block;
