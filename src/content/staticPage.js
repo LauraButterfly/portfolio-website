@@ -1,4 +1,4 @@
-import { escapeHtml as esc, renderLinks, renderAbout, renderContact } from './render.js';
+import { escapeHtml as esc, renderAbout, renderContact } from './render.js';
 
 /** Pages on the sticky note: [view id, word on the note, big title on the paper]. */
 export const NOTE_VIEWS = [
@@ -11,14 +11,21 @@ export const NOTE_VIEWS = [
 const asset = (name) => `/src/assets/notes/${name}`;
 
 function renderCard(project) {
+  // A project with its own page: the whole card is the link (title = link text).
+  const title = project.page
+    ? `<a class="note-card-link" href="${esc(project.page)}">${esc(project.title)}</a>`
+    : esc(project.title);
   return `
-    <article class="note-card" id="project-${esc(project.id)}">
+    <article class="note-card${project.page ? ' note-card-linked' : ''}" id="project-${esc(project.id)}">
       <div class="note-card-picture">
-        <img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="384" loading="lazy" decoding="async">
+        ${
+          project.cardVideo
+            ? // A silent looping preview; notesPage.js pauses it for people who prefer reduced motion.
+              `<video src="${esc(project.cardVideo)}" width="800" height="600" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="${esc(project.imageAlt)}"></video>`
+            : `<img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="600" loading="lazy" decoding="async">`
+        }
       </div>
-      <h3 class="note-card-caption">${esc(project.title)} <span class="note-card-year">${esc(project.year)}</span></h3>
-      <p class="note-card-summary">${esc(project.summary)}</p>
-      ${renderLinks(project.links)}
+      <h3 class="note-card-caption">${title} <span class="note-card-year">${esc(project.year)}</span></h3>
     </article>`;
 }
 
@@ -43,7 +50,9 @@ export function renderStaticPage({ site, categories, projects, about, contact })
             ${renderAbout(about, 2)}
             <div class="note-contact">${renderContact(contact, 2)}</div>
           </div></article>`
-        : projectViews[id].map(renderCard).join('');
+        : projectViews[id].length
+          ? `<div class="note-grid">${projectViews[id].map(renderCard).join('')}</div>`
+          : '<p class="note-empty">Projects coming soon!</p>';
     const intro = categories[id]?.intro;
     return `
       <section class="notes-view" id="${id}" aria-label="${esc(title)}">

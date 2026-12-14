@@ -152,3 +152,90 @@
   .menu-stage :is(.cloud, .cat) { animation: none; }
   .menu-stage .menu-button { transition: none; }
 }
+
+/* ---------- Quit: "Already Leaving?" pop-up ---------- */
+.quit-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 48px 44px 40px;
+  border: 5px solid #7d5c45;
+  border-radius: 40px;
+  background: #fdf8f3;
+  color: #7d5c45;
+  box-shadow: 0 10px 0 #ead4c2;
+  text-align: center;
+  overflow: visible;
+}
+.quit-dialog[open] { animation: quit-in 280ms var(--ease); }
+.quit-dialog::backdrop {
+  background: rgb(80 55 40 / 0.45);
+  backdrop-filter: blur(3px);
+}
+@keyframes quit-in {
+  from { opacity: 0; scale: 0.92; }
+}
+
+.quit-title {
+  margin: 0 0 14px;
+  font: 400 clamp(32px, 7vw, 44px)/1.15 'Fredoka One', var(--font);
+}
+.quit-text {
+  margin: 0 auto 28px;
+  max-width: 26em;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #9e826d;
+}
+
+.quit-contact {
+  min-height: 52px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #7d5c45;
+  color: #fdf8f3;
+  font: 400 22px/1 'Fredoka One', var(--font);
+  cursor: pointer;
+  box-shadow: 0 5px 0 #5c4232;
+  transition:
+    translate 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.quit-contact:hover { translate: 0 -2px; box-shadow: 0 7px 0 #5c4232; }
+.quit-contact:active { translate: 0 3px; box-shadow: 0 2px 0 #5c4232; }
+
+.quit-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #9e826d;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.quit-close svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.quit-close:hover { background: #f3e6da; color: #7d5c45; }
+
+.quit-contact:focus-visible,
+.quit-close:focus-visible {
+  outline: 3px solid #7d5c45;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quit-dialog[open] { animation: none; }
+}

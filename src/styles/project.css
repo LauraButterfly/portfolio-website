@@ -1,0 +1,310 @@
+/*
+ * A project's own page (uiotw.html), from the Figma frame "UIOTW Screen",
+ * 2190px wide. Like the portfolio page, sizes are Figma pixels written as
+ * `em` (or calc(N * var(--px)) on text, so they don't compound).
+ * Shares the background, colours and Back sticker with static.css.
+ */
+@import './static.css';
+
+.project-page {
+  --px: calc(min(100vw, 2190px) / 2190);
+  /* Where the centred header pieces sit, and the tag's offset (moved on phones). */
+  --mid: 1095;
+  --tag-x: 0;
+  --tag-y: 0;
+}
+
+/* ---------- Header ---------- */
+.project-header {
+  position: relative;
+  max-width: 2190em;
+  height: 445em;
+  margin: 0 auto;
+  font-size: var(--px);
+}
+.project-header > *,
+.project-header .notes-back > * {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  user-select: none;
+}
+.project-header .notes-back-sticker { left: 260.2em; top: 163.9em; }
+.project-header .notes-back-word {
+  left: calc(265.5 * var(--px));
+  top: calc(164.4 * var(--px));
+}
+
+.project-paper,
+.project-tag,
+.project-tag-text > span {
+  translate: -50% -50%;
+}
+.project-paper {
+  left: calc((var(--mid) - 1.3) * var(--px));
+  top: calc(120.7 * var(--px));
+  width: 797.2em;
+  rotate: 2.11deg;
+}
+.project-title {
+  left: calc(var(--mid) * var(--px));
+  top: calc(92 * var(--px));
+  translate: -50% 0;
+  font: 400 calc(96 * var(--px))/1.21 var(--fredoka);
+  white-space: nowrap;
+}
+
+.project-tag {
+  left: calc((2074 + var(--tag-x)) * var(--px));
+  top: calc((292.3 + var(--tag-y)) * var(--px));
+  width: 471em;
+  rotate: 7.21deg;
+}
+.project-tag-text {
+  inset: 0;
+  font: 400 calc(40 * var(--px))/1.21 var(--fredoka);
+  pointer-events: none;
+}
+.project-tag-text > span {
+  position: absolute;
+  rotate: 7.21deg;
+  white-space: nowrap;
+}
+.project-tag-category { left: calc((2039.7 + var(--tag-x)) * var(--px)); top: calc((264.3 + var(--tag-y)) * var(--px)); }
+.project-tag-year {
+  left: calc((2021.8 + var(--tag-x)) * var(--px));
+  top: calc((310.4 + var(--tag-y)) * var(--px));
+  color: #94745e;
+}
+
+/* ---------- Brief ---------- */
+.project-main {
+  max-width: 2190em;
+  margin: 0 auto;
+  padding: 0 0 140em;
+  font-size: var(--px);
+}
+.project-brief {
+  width: 1268em;
+  max-width: calc(100% - 48px);
+  margin-left: 226em;
+}
+.project-brief h2 {
+  margin: 0 0 calc(26 * var(--px));
+  font: 400 max(calc(32 * var(--px)), 16px)/1.21 var(--fredoka);
+}
+.project-brief p {
+  margin: 0 0 calc(40 * var(--px));
+  font-size: max(calc(32 * var(--px)), 15px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---------- Slides: one big card with arrows on the sides ---------- */
+.slides {
+  position: relative;
+  width: 1736em;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  translate: calc(-1 * var(--px)) 0; /* the card sits 1px left of centre in Figma */
+}
+.slides-card {
+  padding: 55em 62em 34em;
+  border: max(6em, 3px) solid var(--brown);
+  border-radius: max(78em, 24px);
+  background: var(--paper);
+  box-shadow: 0 max(10em, 4px) 0 #ead4c2;
+  text-align: center;
+  touch-action: pan-y;
+}
+.slides-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slide figure { margin: 0; }
+.slide-picture {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: max(59em, 16px);
+  background: #7b6d5f;
+}
+.slide-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide-caption {
+  padding-top: calc(31 * var(--px));
+  font: 400 max(calc(48 * var(--px)), 18px)/1.21 var(--fredoka);
+}
+
+/* Without JavaScript: all slides under each other, no arrows. */
+.slide + .slide { margin-top: 60em; }
+.slides-arrow { display: none; }
+
+.js .slide:not([data-current]) { display: none; }
+.js .slide + .slide { margin-top: 0; }
+.js .slide[data-current] { animation: slide-in 260ms var(--ease); }
+.js .slides-arrow { display: block; }
+
+@keyframes slide-in {
+  from { opacity: 0; }
+}
+
+.slides-arrow {
+  position: absolute;
+  top: calc(661 * var(--px)); /* centre of the picture, like Figma */
+  font-size: inherit; /* buttons don't inherit it by default */
+  width: 139em;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: scale 180ms var(--ease);
+}
+.slides-arrow img { display: block; width: 100%; }
+.slides-prev { left: calc(-184 * var(--px)); }
+.slides-next { right: calc(-184 * var(--px)); }
+.slides-next img { scale: -1 1; }
+.slides-arrow:hover,
+.slides-arrow:focus-visible { scale: 1.1; }
+.slides-arrow:active { scale: 0.95; }
+.slides-arrow:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .slide[data-current] { animation: none; }
+}
+
+/* ---------- Smaller screens: arrows under the card ---------- */
+@media (max-width: 1100px) {
+  .slides { translate: none; }
+  .slides-arrow {
+    top: auto;
+    bottom: 0;
+    width: max(139em, 56px);
+    translate: 0 calc(100% + 16px);
+  }
+  .slides-prev { left: calc(50% - max(139em, 56px) - 12px); }
+  .slides-next { right: calc(50% - max(139em, 56px) - 12px); }
+  .project-main { padding-bottom: max(140em, 100px); }
+}
+
+@media (max-width: 820px) {
+  .project-page {
+    --px: calc(100vw / 1300);
+    --mid: 770;
+    --tag-x: -930;
+    --tag-y: 330;
+  }
+  .project-header { height: 720em; }
+  .project-header .notes-back-sticker { left: 200em; top: 120em; }
+  .project-header .notes-back-word { left: calc(205.3 * var(--px)); top: calc(120.5 * var(--px)); }
+  .project-brief { margin-left: 60em; width: auto; max-width: none; margin-right: 60em; }
+  .slides-card { padding: 40em 40em 30em; }
+}
+
+/* ---------- Case study pages: video, phase headings and Figma embeds ---------- */
+.project-title-long { font-size: calc(80 * var(--px)); top: calc(100 * var(--px)); }
+
+.project-brief p + p { margin-top: calc(-20 * var(--px)); }
+
+/* Same card frame as the slides. */
+.project-card {
+  width: 1736em;
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 55em 62em 34em;
+  border: max(6em, 3px) solid var(--brown);
+  border-radius: max(78em, 24px);
+  background: var(--paper);
+  box-shadow: 0 max(10em, 4px) 0 #ead4c2;
+  text-align: center;
+}
+.project-card + .project-card { margin-top: 70em; }
+.project-video video,
+.project-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  background: #7b6d5f;
+}
+
+.project-section {
+  margin-top: 130em;
+}
+.project-section-title {
+  width: calc(1600 * var(--px));
+  max-width: calc(100% - 48px);
+  margin: 0 auto calc(36 * var(--px));
+  font: 400 max(calc(48 * var(--px)), 20px)/1.25 var(--fredoka);
+  text-wrap: balance;
+}
+.project-section-number { color: var(--brown-soft); }
+.project-section-duration {
+  font-size: 0.75em;
+  color: var(--brown-soft);
+  white-space: nowrap;
+}
+
+.project-embed { padding-bottom: 55em; }
+.project-embed-label {
+  margin: 0 0 calc(28 * var(--px));
+  font: 400 max(calc(40 * var(--px)), 18px)/1.2 var(--fredoka);
+}
+.project-embed-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: max(59em, 16px);
+  background: #e9e3dc;
+}
+.project-embed-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* The clickable prototype is a phone screen: give it more height. */
+.project-embed-proto .project-embed-frame { aspect-ratio: 4 / 3; }
+
+@media (max-width: 820px) {
+  .project-card { padding: 40em 40em 30em; }
+  .project-embed-frame { aspect-ratio: 4 / 5; }
+  .project-embed-proto .project-embed-frame { aspect-ratio: 9 / 16; }
+}
+
+/* Buttons under the brief, e.g. "View on GitHub". */
+.project-brief .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: calc(10 * var(--px)) 0 calc(50 * var(--px));
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 max(calc(36 * var(--px)), 22px);
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--paper);
+  font: 400 max(calc(32 * var(--px)), 17px)/1 var(--fredoka);
+  text-decoration: none;
+  box-shadow: 0 5px 0 #5c4232;
+  transition:
+    translate 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.project-link:hover { translate: 0 -2px; box-shadow: 0 7px 0 #5c4232; }
+.project-link:active { translate: 0 3px; box-shadow: 0 2px 0 #5c4232; }
+.project-link:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}
