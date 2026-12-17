@@ -236,6 +236,57 @@ export const projects = [
     ],
   },
   {
+    id: 'campusxp',
+    category: 'uiux',
+    title: 'CampusXP App (German)',
+    year: '2024',
+    page: '/campusxp.html',
+    image: '/images/projects/campusxp/card.webp',
+    imageAlt: 'The CampusXP logo: a line-drawn cat peeking up, wearing a graduation cap',
+    brief: [
+      'In a group of four, we were tasked with designing an app that uses augmented reality (AR) and helps students at Karlsruhe University of Applied Sciences (HKA).',
+      'Our idea was CampusXP: a gamified, personalized campus app with quests and a leveling system, so everyday student life feels like a game.',
+    ],
+    galleries: [
+      {
+        title: 'Sketches',
+        intro: 'First ideas for the app and for how AR could guide students around campus.',
+        columns: 2,
+        items: [
+          { src: '/images/projects/campusxp/app-sketch.webp', width: 788, height: 1358, alt: 'Sketch of the profile screen: an avatar with a level badge, a pink cloud background, Badges and Pet tiles and a bottom navigation bar', caption: 'App sketch' },
+          { src: '/images/projects/campusxp/ar-concept.webp', width: 1600, height: 1181, alt: 'AR concept on a photo of a university hallway: a floating to-do list of lectures, a level bar, and a big arrow pointing to room E305', caption: 'AR concept' },
+        ],
+      },
+      {
+        title: 'Logo & Icons',
+        columns: 2,
+        items: [
+          { src: '/images/projects/campusxp/logo.webp', width: 601, height: 564, alt: 'The CampusXP logo: a line-drawn cat peeking up, wearing a graduation cap', caption: 'Logo' },
+          { src: '/images/projects/campusxp/icons.webp', width: 1600, height: 1243, alt: 'Hand-drawn app icons in brown and orange: home, shop, settings, location, profile, task list, pencil and progress rings', caption: 'Icons' },
+        ],
+      },
+    ],
+    embeds: [
+      {
+        title: 'Whiteboard',
+        intro: 'Where we started: sketches, personas, and figuring out what we wanted the app to do.',
+        src: 'https://embed.figma.com/design/AsKKK0keBazNRfeqAvR37v/CampusXP_Ideen?node-id=0-1&embed-host=share',
+      },
+      {
+        title: 'Low-fidelity wireframes',
+        src: 'https://embed.figma.com/design/jReLZRkrWHfzkdsmEeX0dX/CampusXP_Wireframes?node-id=7-4&embed-host=share',
+      },
+      {
+        title: 'Figma design file',
+        src: 'https://embed.figma.com/design/Z2hwEeEh43aekeX4U48cGv/04_Prototype_CampusXP_Kasparet_Schuebel_Rissler_Foaleng?node-id=0-1&embed-host=share',
+      },
+    ],
+    prototype: {
+      title: 'Try the prototype',
+      src: 'https://embed.figma.com/proto/Z2hwEeEh43aekeX4U48cGv/04_Prototype_CampusXP_Kasparet_Schuebel_Rissler_Foaleng?node-id=414-13809&viewport=-83%2C243%2C0.05&scaling=scale-down&content-scaling=fixed&starting-point-node-id=414%3A13809&show-proto-sidebar=1&page-id=0%3A1&embed-host=share',
+    },
+  },
+  {
     id: 'artace',
     category: 'uiux',
     title: 'Artace Website (German)',

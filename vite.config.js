@@ -45,6 +45,7 @@ export default defineConfig({
         uiotw: resolve(import.meta.dirname, 'uiotw.html'),
         hiddenTeas: resolve(import.meta.dirname, 'hidden-teas.html'),
         artace: resolve(import.meta.dirname, 'artace.html'),
+        campusxp: resolve(import.meta.dirname, 'campusxp.html'),
         operationMoo: resolve(import.meta.dirname, 'operation-moo.html'),
       },
     },

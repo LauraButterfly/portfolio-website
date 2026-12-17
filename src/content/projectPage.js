@@ -89,6 +89,7 @@ export function renderProjectPage({ projects }, id) {
         .map(
           (embed, i) => `<section class="project-section" aria-labelledby="embed-${i + 1}">
               <h2 class="project-section-title" id="embed-${i + 1}">${esc(embed.title)}</h2>
+              ${embed.intro ? `<p class="project-section-intro">${esc(embed.intro)}</p>` : ''}
               ${renderEmbed(embed, `${project.title}: ${embed.title}`)}
             </section>`,
         )
