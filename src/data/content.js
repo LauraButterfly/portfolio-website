@@ -46,6 +46,7 @@ export const projects = [
       'Over the course of the semester, we were tasked with designing a mobile application from concept to final prototype. Working in a team of two, we developed Hidden Teas, a mobile app that helps tea enthusiasts discover and shop from local tea brands across California.',
       'Our goal was to support small, independent tea businesses by increasing their digital visibility while providing customers with an easy and enjoyable way to explore, discover, and purchase locally sourced teas.',
     ],
+    links: [{ label: "My teammate's portfolio", href: 'https://abecerra5345.myportfolio.com/' }],
     video: {
       src: '/images/HiddenTea_Project/HiddenTea_Video_Long.mp4',
       title: 'Prototype walkthrough',
@@ -233,6 +234,114 @@ export const projects = [
         src: '/images/OperationMoo_Project/OperationMoo_Video_Clip_Cow_Abduction.mp4',
       },
     ],
+  },
+  {
+    id: 'campusxp',
+    category: 'uiux',
+    title: 'CampusXP App (German)',
+    year: '2024',
+    page: '/campusxp.html',
+    image: '/images/projects/campusxp/card.webp',
+    imageAlt: 'The CampusXP logo: a line-drawn cat peeking up, wearing a graduation cap',
+    brief: [
+      'In a group of four, we were tasked with designing an app that uses augmented reality (AR) and helps students at Karlsruhe University of Applied Sciences (HKA).',
+      'Our idea was CampusXP: a gamified, personalized campus app with quests and a leveling system, so everyday student life feels like a game.',
+    ],
+    galleries: [
+      {
+        title: 'Sketches',
+        intro: 'First ideas for the app and for how AR could guide students around campus.',
+        columns: 2,
+        items: [
+          { src: '/images/projects/campusxp/app-sketch.webp', width: 788, height: 1358, alt: 'Sketch of the profile screen: an avatar with a level badge, a pink cloud background, Badges and Pet tiles and a bottom navigation bar', caption: 'App sketch' },
+          { src: '/images/projects/campusxp/ar-concept.webp', width: 1600, height: 1181, alt: 'AR concept on a photo of a university hallway: a floating to-do list of lectures, a level bar, and a big arrow pointing to room E305', caption: 'AR concept' },
+        ],
+      },
+      {
+        title: 'Logo & Icons',
+        columns: 2,
+        items: [
+          { src: '/images/projects/campusxp/logo.webp', width: 601, height: 564, alt: 'The CampusXP logo: a line-drawn cat peeking up, wearing a graduation cap', caption: 'Logo' },
+          { src: '/images/projects/campusxp/icons.webp', width: 1600, height: 1243, alt: 'Hand-drawn app icons in brown and orange: home, shop, settings, location, profile, task list, pencil and progress rings', caption: 'Icons' },
+        ],
+      },
+    ],
+    embeds: [
+      {
+        title: 'Whiteboard',
+        intro: 'Where we started: sketches, personas, and figuring out what we wanted the app to do.',
+        src: 'https://embed.figma.com/design/AsKKK0keBazNRfeqAvR37v/CampusXP_Ideen?node-id=0-1&embed-host=share',
+      },
+      {
+        title: 'Low-fidelity wireframes',
+        src: 'https://embed.figma.com/design/jReLZRkrWHfzkdsmEeX0dX/CampusXP_Wireframes?node-id=7-4&embed-host=share',
+      },
+      {
+        title: 'Figma design file',
+        src: 'https://embed.figma.com/design/Z2hwEeEh43aekeX4U48cGv/04_Prototype_CampusXP_Kasparet_Schuebel_Rissler_Foaleng?node-id=0-1&embed-host=share',
+      },
+    ],
+    prototype: {
+      title: 'Try the prototype',
+      src: 'https://embed.figma.com/proto/Z2hwEeEh43aekeX4U48cGv/04_Prototype_CampusXP_Kasparet_Schuebel_Rissler_Foaleng?node-id=414-13809&viewport=-83%2C243%2C0.05&scaling=scale-down&content-scaling=fixed&starting-point-node-id=414%3A13809&show-proto-sidebar=1&page-id=0%3A1&embed-host=share',
+    },
+  },
+  {
+    id: 'artace',
+    category: 'uiux',
+    title: 'Artace Website (German)',
+    year: '2023',
+    page: '/artace.html',
+    image: '/images/projects/artace/logo-final.webp',
+    imageAlt: 'The Artace logo: a moth resting on clouds above the word ARTACE',
+    brief: [
+      'For this web design project, we were tasked with creating a website that tells a story as you scroll.',
+      'I created Artace, a fairy, and built a fantasy world and story around her, inspired by puppet theater. Every asset is hand-drawn by me in Procreate. The project also included designing a logo. The website is in German.',
+    ],
+    tools: ['Figma', 'Procreate', 'Adobe Illustrator', 'Adobe Photoshop'],
+    video: { youtube: 'eqNb_bEJQHs', title: 'Scrolling through the website' },
+    // Picture galleries, shown after the video. columns: 2 = two per row; wide: true = full row.
+    galleries: [
+      {
+        title: 'Characters',
+        intro: 'Artace, the fairy puppet, and her companion Cosmo, a celestial cat. Both hand-drawn in Procreate.',
+        columns: 2,
+        items: [
+          { src: '/images/projects/artace/artace.webp', width: 1197, height: 1600, alt: 'Artace, a fairy puppet with long brown hair, a sparkly pink dress and pale wings, on a wooden stick', caption: 'Artace' },
+          { src: '/images/projects/artace/cosmo.webp', width: 597, height: 739, alt: 'Cosmo, a dark blue cat with constellations on its fur, a cloud tail, little wings and a star', caption: 'Cosmo' },
+        ],
+      },
+      {
+        title: 'Logo',
+        intro: 'I sketched lots of moth and cloud ideas, narrowed them down to five versions, and refined the final logo.',
+        columns: 2,
+        items: [
+          { src: '/images/projects/artace/logo-final.webp', width: 1600, height: 1200, alt: 'The final Artace logo: a black and white moth resting on clouds above the word ARTACE', caption: 'Final logo', wide: true },
+          { src: '/images/projects/artace/logo-sketches.webp', width: 1600, height: 1200, alt: 'A page of logo sketches: many small moths and clouds, with handwritten notes and feedback', caption: 'Sketches' },
+          { src: '/images/projects/artace/logo-versions.webp', width: 1600, height: 1200, alt: 'Five numbered versions of the moth logo with the word ARTACE', caption: 'Five versions' },
+        ],
+      },
+      {
+        title: 'Concept Sketches',
+        intro: 'Before designing in Figma, I sketched the scenes, the layout and the characters.',
+        columns: 2,
+        items: [
+          { src: '/images/projects/artace/website-concept.webp', width: 1600, height: 669, alt: 'Storyboard of the website: a red theater curtain opens onto stage scenes with Artace, a pop-up about Cosmo, a school and a library', caption: 'Website concept', wide: true },
+          { src: '/images/projects/artace/layout-sketch.webp', width: 1600, height: 1200, alt: 'Layout sketch: the ARTACE title and a framed Artace on dark blue, next to a pink text page with Cosmo', caption: 'Layout sketch' },
+          { src: '/images/projects/artace/character-sketches.webp', width: 1600, height: 1409, alt: 'Pencil sketches of Artace in two sizes', caption: 'Character sketches' },
+        ],
+      },
+    ],
+    embeds: [
+      {
+        title: 'Figma design file',
+        src: 'https://embed.figma.com/design/zyDCEiYP2YZfc2FhY1x0fj/05_Webdesign_Laura_Rissler?node-id=0-1&embed-host=share',
+      },
+    ],
+    prototype: {
+      title: 'Try the prototype',
+      src: 'https://embed.figma.com/proto/zyDCEiYP2YZfc2FhY1x0fj/05_Webdesign_Laura_Rissler?node-id=2-2&viewport=353%2C615%2C0.08&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2%3A2&page-id=0%3A1&embed-host=share',
+    },
   },
 ];
 

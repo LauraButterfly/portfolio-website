@@ -16,7 +16,7 @@ function renderCard(project) {
     ? `<a class="note-card-link" href="${esc(project.page)}">${esc(project.title)}</a>`
     : esc(project.title);
   return `
-    <article class="note-card${project.page ? ' note-card-linked' : ''}" id="project-${esc(project.id)}">
+    <article class="note-card${project.page ? ' note-card-linked' : ''}">
       <div class="note-card-picture">
         ${
           project.cardVideo
@@ -25,7 +25,7 @@ function renderCard(project) {
             : `<img src="${esc(project.image)}" alt="${esc(project.imageAlt)}" width="800" height="600" loading="lazy" decoding="async">`
         }
       </div>
-      <h3 class="note-card-caption">${title} <span class="note-card-year">${esc(project.year)}</span></h3>
+      <h2 class="note-card-caption">${title} <span class="note-card-year">${esc(project.year)}</span></h2>
     </article>`;
 }
 
@@ -48,7 +48,7 @@ export function renderStaticPage({ site, categories, projects, about, contact })
       id === 'about'
         ? `<article class="note-card note-card-text"><div class="note-card-body">
             ${renderAbout(about, 2)}
-            <div class="note-contact">${renderContact(contact, 2)}</div>
+            <div class="note-contact" id="contact">${renderContact(contact, 2)}</div>
           </div></article>`
         : projectViews[id].length
           ? `<div class="note-grid">${projectViews[id].map(renderCard).join('')}</div>`

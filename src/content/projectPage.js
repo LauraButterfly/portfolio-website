@@ -57,6 +57,7 @@ export function renderProjectPage({ projects }, id) {
           ? `<section class="project-brief" aria-labelledby="brief-title">
               <h2 id="brief-title">Project brief</h2>
               ${[project.brief].flat().map((p) => `<p>${esc(p)}</p>`).join('')}
+              ${project.tools?.length ? `<p class="project-tools"><strong>Tools:</strong> ${project.tools.map(esc).join(', ')}</p>` : ''}
               ${
                 project.links?.length
                   ? `<p class="project-links">${project.links
@@ -82,7 +83,17 @@ export function renderProjectPage({ projects }, id) {
       ${project.game ? renderGame(project.game, project.title) : ''}
       ${project.video ? renderVideo(project.video) : ''}
       ${(project.clips ?? []).map(renderClip).join('')}
+      ${(project.galleries ?? []).map((g, i) => renderArt(g, `gallery-${i + 1}`)).join('')}
       ${(project.sections ?? []).map(renderSection).join('')}
+      ${(project.embeds ?? [])
+        .map(
+          (embed, i) => `<section class="project-section" aria-labelledby="embed-${i + 1}">
+              <h2 class="project-section-title" id="embed-${i + 1}">${esc(embed.title)}</h2>
+              ${embed.intro ? `<p class="project-section-intro">${esc(embed.intro)}</p>` : ''}
+              ${renderEmbed(embed, `${project.title}: ${embed.title}`)}
+            </section>`,
+        )
+        .join('')}
       ${
         project.prototype
           ? `<section class="project-section" aria-labelledby="prototype-title">
@@ -92,7 +103,7 @@ export function renderProjectPage({ projects }, id) {
           : ''
       }
       ${project.story ? renderStory(project.story) : ''}
-      ${project.art ? renderArt(project.art) : ''}
+      ${project.art ? renderArt(project.art, 'art') : ''}
       ${project.credits?.length ? renderCredits(project.credits) : ''}
     </main>`;
 }
@@ -114,12 +125,12 @@ function renderStory(story) {
 }
 
 /** A gallery of drawings; `wide` items span the full row, `pixel` items stay crisp. */
-function renderArt(art) {
+function renderArt(art, key) {
   return `
-    <section class="project-section" aria-labelledby="art-title">
-      <h2 class="project-section-title" id="art-title">${esc(art.title)}</h2>
+    <section class="project-section" aria-labelledby="${key}-title">
+      <h2 class="project-section-title" id="${key}-title">${esc(art.title)}</h2>
       ${art.intro ? `<p class="project-section-intro">${esc(art.intro)}</p>` : ''}
-      <div class="project-art">
+      <div class="project-art${art.columns === 2 ? ' is-two' : ''}">
         ${art.items
           .map(
             (item) => `

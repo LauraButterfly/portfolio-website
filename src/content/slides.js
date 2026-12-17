@@ -3,6 +3,8 @@
  * the arrow buttons, the ← → keys or a swipe. The URL hash (#slide-3) keeps
  * your place. Without JavaScript every slide is shown (see project.css).
  */
+import { addVideoPauseButtons } from '../ui/videoPause.js';
+
 document.documentElement.classList.add('js');
 
 const start = () => {
@@ -20,6 +22,7 @@ const start = () => {
   });
 
   initGame();
+  addVideoPauseButtons('.project-game-cover');
 
   const root = document.querySelector('.slides');
   if (!root) return;

@@ -52,6 +52,11 @@
         </div>
       </section>
 
+      <!-- Stops the drifting clouds, the cat and the swaying stars (WCAG 2.2.2). -->
+      <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause animations" aria-pressed="false">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+      </button>
     </main>
 
     <!-- Quit: "Already leaving?" pop-up (opened by src/main.js). -->
@@ -61,8 +66,8 @@
       </button>
       <h2 class="quit-title" id="quit-title">Already Leaving?</h2>
       <p class="quit-text" id="quit-text">Press Play to discover my projects, or get in touch if you'd like to connect.</p>
-      <!-- Contact Me doesn't lead anywhere yet: give it an href (or a page) when it's ready. -->
-      <button type="button" class="quit-contact" id="quit-contact">Contact Me</button>
+      <!-- Opens About me on the portfolio page, scrolled to "Find me online". -->
+      <a class="quit-contact" id="quit-contact" href="/static.html#contact">Contact Me</a>
     </dialog>
 
 

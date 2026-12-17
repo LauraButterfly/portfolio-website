@@ -83,7 +83,7 @@ export function initStarString(stage) {
     if (grab) {
       accel = GRAB_SPRING * (grab.target - angle) - GRAB_DAMPING * velocity;
     } else {
-      const amplitude = reducedMotion.matches ? 0 : stage.classList.contains('is-narrow') ? 1.5 : 2.5;
+      const amplitude = reducedMotion.matches || stage.classList.contains('is-still') ? 0 : stage.classList.contains('is-narrow') ? 1.5 : 2.5;
       const rest = ((amplitude * Math.PI) / 180) * Math.sin((now / 1000) * ((2 * Math.PI) / SWAY_PERIOD));
       accel = SPRING * (rest - angle) - DAMPING * velocity;
     }

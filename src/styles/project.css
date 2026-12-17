@@ -63,6 +63,7 @@
 .project-tag-text {
   inset: 0;
   font: 400 calc(40 * var(--px))/1.21 var(--fredoka);
+  color: var(--brown-ink);
   pointer-events: none;
 }
 .project-tag-text > span {
@@ -74,7 +75,6 @@
 .project-tag-year {
   left: calc((2021.8 + var(--tag-x)) * var(--px));
   top: calc((310.4 + var(--tag-y)) * var(--px));
-  color: #94745e;
 }
 
 /* ---------- Brief ---------- */
@@ -103,7 +103,8 @@
 /* ---------- Slides: one big card with arrows on the sides ---------- */
 .slides {
   position: relative;
-  width: 1736em;
+  /* Never taller than the window: the 4:3 picture plus caption and padding fit on screen. */
+  width: min(1736em, (100svh - 150px) * 4 / 3);
   max-width: calc(100% - 24px);
   margin: 0 auto;
   translate: calc(-1 * var(--px)) 0; /* the card sits 1px left of centre in Figma */
@@ -154,7 +155,7 @@
 
 .slides-arrow {
   position: absolute;
-  top: calc(661 * var(--px)); /* centre of the picture, like Figma */
+  top: 45%; /* about the centre of the picture */
   font-size: inherit; /* buttons don't inherit it by default */
   width: 139em;
   padding: 0;
@@ -210,7 +211,16 @@
 }
 
 /* ---------- Case study pages: video, phase headings and Figma embeds ---------- */
-.project-title-long { font-size: calc(80 * var(--px)); top: calc(100 * var(--px)); }
+/* Long titles wrap onto two lines and stay centred on the paper. */
+.project-title-long {
+  width: calc(660 * var(--px));
+  top: calc(150 * var(--px));
+  translate: -50% -50%;
+  font-size: calc(72 * var(--px));
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+}
 
 .project-brief p + p { margin-top: calc(-20 * var(--px)); }
 
@@ -473,7 +483,7 @@
   height: 1.8em;
   border-radius: 50%;
   background: #f8a488;
-  color: var(--paper);
+  color: var(--brown-ink);
   font: 400 1em/1 var(--fredoka);
 }
 .project-changes h3 {
@@ -556,4 +566,37 @@
   .project-text-card { padding: calc(50 * var(--px)) calc(50 * var(--px)) calc(44 * var(--px)); }
   .project-changes { grid-template-columns: 1fr; }
   .project-art { grid-template-columns: 1fr 1fr; }
+}
+
+/* Two-per-row galleries (e.g. Artace): pictures keep their own shape on white. */
+.project-art.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-art.is-two .project-art-picture {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}
+.project-art.is-two .project-art-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+/* Full-row pictures keep their shape but never get taller than most of the window. */
+.project-art.is-two .project-art-item.is-wide .project-art-picture { aspect-ratio: auto; }
+.project-art.is-two .project-art-item.is-wide .project-art-picture img {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 65svh;
+}
+
+.project-tools { margin-top: calc(-10 * var(--px)); }
+.project-tools strong { font-weight: 800; }
+
+@media (max-width: 600px) {
+  .project-art.is-two { grid-template-columns: 1fr; }
 }
