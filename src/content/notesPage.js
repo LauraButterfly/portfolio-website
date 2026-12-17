@@ -4,12 +4,16 @@
  * big title on the paper, without jumping the page down to the section.
  * Without JavaScript the page still shows everything (see static.css).
  */
+import { addVideoPauseButtons } from '../ui/videoPause.js';
+
 const VIEWS = ['work', 'uiux', 'games', 'about'];
 
 document.documentElement.classList.add('js');
 
+// #contact (from "Contact Me" on the main menu) opens About me at "Find me online".
 const viewFromHash = () => {
   const id = location.hash.slice(1);
+  if (id === 'contact') return 'about';
   return VIEWS.includes(id) ? id : 'work';
 };
 
@@ -21,22 +25,11 @@ const show = (view) => {
   }
 };
 
-/** Card preview videos loop silently, except for people who prefer reduced motion. */
-const calmVideos = () => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => {
-    for (const video of document.querySelectorAll('.note-card-picture video')) {
-      if (reduce.matches) video.pause();
-      else video.play().catch(() => {});
-    }
-  };
-  apply();
-  reduce.addEventListener('change', apply);
-};
-
 const start = () => {
   show(viewFromHash());
-  calmVideos();
+  if (location.hash === '#contact') document.getElementById('contact')?.scrollIntoView();
+  // Card preview videos loop silently; each gets a pause button.
+  addVideoPauseButtons('.note-card-picture video');
 
   for (const link of document.querySelectorAll('.note-link')) {
     link.addEventListener('click', (event) => {

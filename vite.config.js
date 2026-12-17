@@ -44,6 +44,7 @@ export default defineConfig({
         static: resolve(import.meta.dirname, 'static.html'),
         uiotw: resolve(import.meta.dirname, 'uiotw.html'),
         hiddenTeas: resolve(import.meta.dirname, 'hidden-teas.html'),
+        artace: resolve(import.meta.dirname, 'artace.html'),
         operationMoo: resolve(import.meta.dirname, 'operation-moo.html'),
       },
     },

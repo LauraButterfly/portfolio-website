@@ -148,6 +148,34 @@
 .menu-stage.is-narrow .cat { right: 60px; }
 .menu-stage.is-narrow .shadow-cat { right: 54px; }
 
+.menu-stage.is-still :is(.cloud, .cat) { animation-play-state: paused; }
+
+/* Pause / play animations button (bottom-left corner). */
+.motion-toggle {
+  position: fixed;
+  z-index: 5;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 3px solid #7d5c45;
+  border-radius: 50%;
+  background: #fdf8f3;
+  color: #7d5c45;
+  cursor: pointer;
+  transition: scale 160ms var(--ease);
+}
+.motion-toggle:hover,
+.motion-toggle:focus-visible { scale: 1.08; }
+.motion-toggle:focus-visible { outline: 3px solid #7d5c45; outline-offset: 3px; }
+.motion-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.motion-toggle .icon-play,
+.motion-toggle[aria-pressed='true'] .icon-pause { display: none; }
+.motion-toggle[aria-pressed='true'] .icon-play { display: block; }
+
 @media (prefers-reduced-motion: reduce) {
   .menu-stage :is(.cloud, .cat) { animation: none; }
   .menu-stage .menu-button { transition: none; }
@@ -184,11 +212,14 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1.45;
-  color: #9e826d;
+  color: #856650;
 }
 
 .quit-contact {
+  display: inline-flex;
+  align-items: center;
   min-height: 52px;
+  text-decoration: none;
   padding: 0 34px;
   border: 0;
   border-radius: 999px;
@@ -216,7 +247,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #9e826d;
+  color: #856650;
   cursor: pointer;
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }

@@ -10,7 +10,8 @@
 
 .notes-page {
   --brown: #7d5c45;
-  --brown-soft: #9e826d;
+  --brown-soft: #856650; /* 4.5:1 on the paper and the page */
+  --brown-ink: #5e4231; /* text on the coloured stickers */
   --paper: #fdf8f3;
   --fredoka: 'Fredoka One', var(--font);
   --px: calc(min(100vw, 1980px) / 1980); /* one Figma pixel */
@@ -72,6 +73,7 @@
   top: calc(221.4 * var(--px));
   rotate: 6.01deg;
   font: 400 calc(28 * var(--px))/1 var(--fredoka);
+  color: var(--brown-ink);
   pointer-events: none;
 }
 .notes-back-sticker,
@@ -135,6 +137,7 @@
   top: calc((var(--wy) + var(--note-y)) * var(--px));
   rotate: -12.21deg;
   font: 400 calc(40 * var(--px))/1.2 var(--fredoka);
+  color: var(--brown-ink);
   white-space: nowrap;
 }
 .note-link-1 { --cx: 1455.2; --cy: 156; --wx: 1559.8; --wy: 128.4; }
@@ -229,6 +232,7 @@
 }
 
 .note-card-picture {
+  position: relative;
   aspect-ratio: 4 / 3; /* project images are 4:3 (e.g. 1600x1200), so they show uncropped */
   overflow: hidden;
   border-radius: max(59em, 16px);
@@ -297,3 +301,27 @@
   font: 400 max(calc(48 * var(--px)), 20px)/1.3 var(--fredoka);
   color: var(--brown-soft);
 }
+
+/* Pause / play button on looping preview videos (added by src/ui/videoPause.js). */
+.video-pause {
+  position: absolute;
+  z-index: 2; /* above the card's stretched link */
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--brown);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--brown);
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 160ms, scale 160ms var(--ease);
+}
+.video-pause:hover,
+.video-pause:focus-visible { opacity: 1; scale: 1.08; }
+.video-pause:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: 0 0 0 5px var(--brown); }
+.video-pause svg { width: 16px; height: 16px; fill: currentColor; }

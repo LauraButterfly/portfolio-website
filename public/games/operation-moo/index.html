@@ -72,6 +72,16 @@
         code: 'Build/WebBuild.wasm.unityweb',
       };
 
+      // Unity grabs every key. Let Tab through first, so keyboard users can
+      // always tab out of the game and back to the page (no keyboard trap).
+      window.addEventListener(
+        'keydown',
+        function (event) {
+          if (event.key === 'Tab') event.stopImmediatePropagation();
+        },
+        true,
+      );
+
       var canvas = document.getElementById('unity-canvas');
       var loading = document.getElementById('loading');
       var bar = document.getElementById('bar');
